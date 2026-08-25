@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Про курс ДЕНИС | ІСТОРІЯ З НУЛЯ | НМТ">
+<title>Про курс | ДЕНИС | ІСТОРІЯ З НУЛЯ | НМТ</title>
+
+<style>
+:root{
+    --bg:#070b14;
+    --surface:#0d1422;
+    --surface-2:#111b2d;
+    --text:#f8fafc;
+    --muted:#9eacc0;
+    --line:rgba(255,255,255,.09);
+    --cyan:#22d3ee;
+    --purple:#8b5cf6;
+    --green:#22c55e;
+    --max:1180px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth}
+
+body{
+    min-height:100vh;
+    background:
+        radial-gradient(circle at 15% 10%,rgba(34,211,238,.08),transparent 28rem),
+        radial-gradient(circle at 85% 25%,rgba(139,92,246,.08),transparent 30rem),
+        var(--bg);
+    color:var(--text);
+    font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;
+    line-height:1.65;
+}
+
+a{text-decoration:none;color:inherit}
+
+header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    border-bottom:1px solid var(--line);
+    background:rgba(7,11,20,.82);
+    backdrop-filter:blur(18px);
+}
+
+.header-inner{
+    width:min(var(--max),calc(100% - 40px));
+    min-height:76px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:25px;
+}
+
+.logo{
+    font-size:clamp(.8rem,1.7vw,1rem);
+    font-weight:850;
+    letter-spacing:.7px;
+    white-space:nowrap;
+}
+
+.logo span{
+    background:linear-gradient(90deg,#fff,#a5b4fc);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.home-link{
+    color:var(--muted);
+    font-size:.92rem;
+    font-weight:700;
+    padding:9px 16px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    transition:.25s;
+}
+
+.home-link:hover{
+    color:#fff;
+    border-color:rgba(34,211,238,.45);
+    background:rgba(34,211,238,.07);
+}
+
+main{
+    width:min(var(--max),calc(100% - 40px));
+    margin:auto;
+    padding:75px 0 100px;
+}
+
+.hero{
+    max-width:850px;
+    margin:0 auto 70px;
+    text-align:center;
+}
+
+.eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    margin-bottom:18px;
+    color:var(--cyan);
+    font-size:.76rem;
+    font-weight:800;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+.eyebrow::before,
+.eyebrow::after{
+    content:"";
+    width:24px;
+    height:1px;
+    background:var(--cyan);
+}
+
+h1{
+    font-size:clamp(2.4rem,6vw,4.8rem);
+    line-height:1.02;
+    letter-spacing:-.05em;
+    margin-bottom:22px;
+}
+
+.hero p{
+    max-width:680px;
+    margin:auto;
+    color:var(--muted);
+    font-size:1.05rem;
+}
+
+.section-title{
+    margin-bottom:28px;
+}
+
+.section-title h2{
+    font-size:clamp(1.5rem,3vw,2rem);
+    letter-spacing:-.025em;
+}
+
+.section-title p{
+    margin-top:6px;
+    color:var(--muted);
+}
+
+.pricing{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:24px;
+    align-items:stretch;
+}
+
+.plan{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    padding:34px;
+    border:1px solid var(--line);
+    border-radius:24px;
+    background:linear-gradient(145deg,rgba(17,27,45,.92),rgba(10,16,29,.92));
+    box-shadow:0 20px 60px rgba(0,0,0,.18);
+    transition:.3s ease;
+}
+
+.plan:hover{
+    transform:translateY(-5px);
+    border-color:rgba(255,255,255,.16);
+}
+
+.plan.featured{
+    border-color:rgba(34,211,238,.38);
+}
+
+.plan.featured::before{
+    content:"РЕКОМЕНДОВАНО";
+    position:absolute;
+    top:0;
+    right:0;
+    padding:8px 16px;
+    border-radius:0 24px 0 14px;
+    background:rgba(34,211,238,.13);
+    color:var(--cyan);
+    font-size:.68rem;
+    font-weight:850;
+    letter-spacing:1px;
+}
+
+.plan-head{
+    padding-bottom:25px;
+    border-bottom:1px solid var(--line);
+}
+
+.plan-icon{
+    width:48px;
+    height:48px;
+    display:grid;
+    place-items:center;
+    margin-bottom:20px;
+    border-radius:14px;
+    background:rgba(34,211,238,.1);
+    color:var(--cyan);
+    font-size:1.35rem;
+}
+
+.plan:nth-child(2) .plan-icon{
+    background:rgba(139,92,246,.12);
+    color:#a78bfa;
+}
+
+.plan h3{
+    font-size:1.45rem;
+    margin-bottom:7px;
+}
+
+.plan-subtitle{
+    color:var(--muted);
+    font-size:.9rem;
+}
+
+.price{
+    margin-top:22px;
+    font-size:2.7rem;
+    font-weight:900;
+    letter-spacing:-.04em;
+}
+
+.price small{
+    color:var(--muted);
+    font-size:.85rem;
+    font-weight:600;
+    letter-spacing:0;
+}
+
+.features{
+    list-style:none;
+    margin:25px 0 30px;
+    flex:1;
+}
+
+.features li{
+    position:relative;
+    padding:0 0 12px 27px;
+    color:#cbd5e1;
+    font-size:.94rem;
+}
+
+.features li::before{
+    content:"✓";
+    position:absolute;
+    left:0;
+    top:1px;
+    color:var(--cyan);
+    font-weight:900;
+}
+
+.plan:nth-child(2) .features li::before{
+    color:#a78bfa;
+}
+
+.cta{
+    width:100%;
+    padding:14px 20px;
+    border:0;
+    border-radius:12px;
+    color:#061018;
+    background:var(--cyan);
+    font-size:.92rem;
+    font-weight:850;
+    cursor:pointer;
+    transition:.25s;
+}
+
+.cta:hover{
+    transform:translateY(-2px);
+    filter:brightness(1.08);
+}
+
+.cta.secondary{
+    color:#fff;
+    background:linear-gradient(135deg,#7c3aed,#8b5cf6);
+}
+
+.info-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    margin-top:70px;
+}
+
+.info-card{
+    padding:25px;
+    border:1px solid var(--line);
+    border-radius:18px;
+    background:rgba(13,20,34,.65);
+}
+
+.info-card strong{
+    display:block;
+    margin-bottom:8px;
+    font-size:1rem;
+}
+
+.info-card p{
+    color:var(--muted);
+    font-size:.88rem;
+}
+
+footer{
+    border-top:1px solid var(--line);
+    padding:25px 0;
+}
+
+.footer-inner{
+    width:min(var(--max),calc(100% - 40px));
+    margin:auto;
+    color:#64748b;
+    font-size:.82rem;
+}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    padding:20px;
+    align-items:center;
+    justify-content:center;
+    background:rgba(2,6,13,.88);
+    backdrop-filter:blur(10px);
+}
+
+.modal.show{display:flex}
+
+.modal-box{
+    position:relative;
+    width:min(100%,500px);
+    max-height:92vh;
+    overflow:auto;
+    padding:32px;
+    border:1px solid rgba(34,211,238,.25);
+    border-radius:22px;
+    background:#0d1422;
+    box-shadow:0 30px 100px rgba(0,0,0,.45);
+}
+
+.close{
+    position:absolute;
+    top:15px;
+    right:20px;
+    border:0;
+    background:none;
+    color:#94a3b8;
+    font-size:1.8rem;
+    cursor:pointer;
+}
+
+.modal h2{
+    margin-bottom:7px;
+}
+
+.modal-desc{
+    margin-bottom:22px;
+    color:var(--muted);
+    font-size:.88rem;
+}
+
+input{
+    width:100%;
+    margin-bottom:13px;
+    padding:13px 15px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    outline:none;
+    background:#070b14;
+    color:#fff;
+    font:inherit;
+}
+
+input:focus{
+    border-color:rgba(34,211,238,.55);
+}
+
+.tariffs{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+    margin-bottom:14px;
+}
+
+.tariff{
+    padding:11px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:#070b14;
+    color:var(--muted);
+    cursor:pointer;
+    font-weight:700;
+}
+
+.tariff.active{
+    border-color:var(--cyan);
+    color:#fff;
+    background:rgba(34,211,238,.1);
+}
+
+.notice{
+    margin-top:15px;
+    color:#64748b;
+    font-size:.75rem;
+    text-align:center;
+}
+
+.success{
+    text-align:center;
+    padding:20px 5px;
+}
+
+.success-icon{
+    font-size:3rem;
+    margin-bottom:12px;
+}
+
+@media(max-width:800px){
+    .pricing{grid-template-columns:1fr}
+    .info-grid{grid-template-columns:1fr}
+}
+
+@media(max-width:600px){
+    .header-inner,main,.footer-inner{width:calc(100% - 28px)}
+    main{padding:48px 0 70px}
+    .hero{margin-bottom:50px}
+    .plan{padding:25px 21px}
+    .modal-box{padding:27px 20px}
+    .logo{white-space:normal;line-height:1.2}
+}
+
+@media(max-width:380px){
+    .header-inner{flex-direction:column;align-items:flex-start;padding:14px 0}
+    .home-link{display:block;width:100%;text-align:center}
+    .tariffs{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-inner">
+    <a>ДЕНИС | ІСТОРІЯ З НУЛЯ | НМТ</a>
+        <a href="index.html" class="home-link">Головна</a>
+    </div>
+</header>
+
+<main>
+
+<section class="hero">
+    <div class="eyebrow">Навчальна програма</div>
+    <h1>Обери формат, який підходить саме тобі</h1>
+    <p>
+        Системна підготовка з історії України з навчальними матеріалами,
+        практикою та інструментами для контролю власного прогресу.
+    </p>
+</section>
+
+<section>
+    <div class="section-title">
+        <h2>Формати навчання</h2>
+        <p>Обери рівень підтримки та формат роботи протягом навчального року.</p>
+    </div>
+
+    <div class="pricing">
+
+        <article class="plan featured">
+            <div class="plan-head">
+                <div class="plan-icon">👨‍🏫</div>
+                <h3>Навчання з викладачем</h3>
+                <div class="plan-subtitle">Для тих, кому потрібна системна підтримка</div>
+                <div class="price">860 грн <small>/ місяць</small></div>
+            </div>
+
+            <ul class="features">
+                <li>Навчання з вересня до кінця травня.</li>
+                <li>2 заняття на тиждень за розкладом курсу.</li>
+                <li>Регулярні домашні та практичні завдання.</li>
+                <li>Щомісячна імітація НМТ для контролю прогресу.</li>
+                <li>Записи занять зберігаються на платформі.</li>
+                <li>Сучасна онлайн-платформа з особистим кабінетом.</li>
+                <li>Конспекти до кожного заняття.</li>
+                <li>Подкасти до кожної теми.</li>
+                <li>Шпаргалки та онлайн-картки.</li>
+                <li>Велика база тестових завдань.</li>
+                <li>Авторські лайфхаки.</li>
+                <li>Telegram-бот курсу.</li>
+                <li>Чат із підтримкою.</li>
+                <li>Допомога викладача 24/7.</li>
+                <li>Система призів за активність, прогрес та успішне навчання.</li>
+            </ul>
+
+            <button class="cta" onclick="openModal('Навчання з викладачем', '860 грн/місяць')">
+                Забронювати місце
+            </button>
+        </article>
+
+        <article class="plan">
+            <div class="plan-head">
+                <div class="plan-icon">💻</div>
+                <h3>Самостійне навчання</h3>
+                <div class="plan-subtitle">Для тих, хто хоче навчатися у власному темпі</div>
+                <div class="price">460 грн <small>/ місяць</small></div>
+            </div>
+
+            <ul class="features">
+                <li>Навчання з вересня до кінця травня.</li>
+                <li>Матеріали надсилаються двічі на тиждень.</li>
+                <li>Щомісячна імітація НМТ.</li>
+                <li>Доступ до матеріалів у приватному Telegram-каналі.</li>
+                <li>Конспекти та шпаргалки.</li>
+                <li>Онлайн-картки.</li>
+                <li>Подкасти до кожної теми.</li>
+                <li>Telegram-бот курсу.</li>
+                <li>50 тестів у Telegram до кожної теми або підтеми.</li>
+                <li>Авторські лайфхаки.</li>
+                <li>Допомога викладача 24/7.</li>
+            </ul>
+
+            <button class="cta secondary" onclick="openModal('Самостійне навчання', '460 грн/місяць')">
+                Забронювати місце
+            </button>
+        </article>
+
+    </div>
+</section>
+
+<section class="info-grid">
+    <div class="info-card">
+        <strong>📚 Навчальні матеріали</strong>
+        <p>Конспекти, шпаргалки, картки, подкасти та тестові завдання для системного повторення.</p>
+    </div>
+    <div class="info-card">
+        <strong>📈 Контроль прогресу</strong>
+        <p>Регулярна практика та щомісячні імітації НМТ допомагають бачити результат навчання.</p>
+    </div>
+    <div class="info-card">
+        <strong>🤖 Цифрові інструменти</strong>
+        <p>Telegram-бот та інші інструменти доповнюють навчальний процес.</p>
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="footer-inner">
+        © 2026 ДЕНИС | ІСТОРІЯ З НУЛЯ | НМТ
+    </div>
+</footer>
+
+<div class="modal" id="modal">
+    <div class="modal-box" id="modalBox">
+        <button class="close" onclick="closeModal()" aria-label="Закрити">&times;</button>
+
+        <h2>Заявка на навчання</h2>
+        <p class="modal-desc">Заповни форму — після отримання заявки з тобою зв'яжуться для підтвердження реєстрації.</p>
+
+        <div class="tariffs">
+            <button class="tariff active" id="teacherTariff" onclick="chooseTariff('Навчання з викладачем','860 грн/місяць')">
+                З викладачем<br>860 грн
+            </button>
+            <button class="tariff" id="selfTariff" onclick="chooseTariff('Самостійне навчання','460 грн/місяць')">
+                Самостійне<br>460 грн
+            </button>
+        </div>
+
+        <form id="regForm">
+            <input type="hidden" id="tariff">
+            <input type="text" id="name" placeholder="Прізвище, ім'я, по батькові" required>
+            <input type="text" id="tg" placeholder="Нік у Telegram (наприклад, @username)" required>
+            <input type="tel" id="phone" placeholder="Номер телефону" required>
+            <input type="email" id="email" placeholder="Електронна пошта" required>
+            <input type="date" id="dob" required>
+
+            <button type="submit" class="cta">Надіслати заявку</button>
+        </form>
+
+        <div class="notice">
+            Натискаючи кнопку, ви погоджуєтесь на обробку наданих даних відповідно до Політики конфіденційності.
+        </div>
+    </div>
+</div>
+
+<script>
+const BOT_TOKEN = "8751881069:AAHaXiEV8U1MVR-xY9SAoMorSz2CY8aCRtY";
+const CHAT_ID = "6158175067";
+
+let selectedTariff = "Навчання з викладачем";
+let selectedPrice = "860 грн/місяць";
+
+function openModal(tariff, price){
+    selectedTariff = tariff;
+    selectedPrice = price;
+    document.getElementById("modal").classList.add("show");
+    updateTariffButtons();
+}
+
+function closeModal(){
+    document.getElementById("modal").classList.remove("show");
+}
+
+function chooseTariff(tariff, price){
+    selectedTariff = tariff;
+    selectedPrice = price;
+    updateTariffButtons();
+}
+
+function updateTariffButtons(){
+    document.getElementById("teacherTariff").classList.toggle(
+        "active", selectedTariff === "Навчання з викладачем"
+    );
+    document.getElementById("selfTariff").classList.toggle(
+        "active", selectedTariff === "Самостійне навчання"
+    );
+}
+
+document.getElementById("modal").addEventListener("click", function(e){
+    if(e.target === this) closeModal();
+});
+
+document.getElementById("regForm").addEventListener("submit", async function(e){
+    e.preventDefault();
+
+    const button = this.querySelector("button[type='submit']");
+    button.disabled = true;
+    button.textContent = "Надсилання...";
+
+    const name = document.getElementById("name").value.trim();
+    const tg = document.getElementById("tg").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const dob = document.getElementById("dob").value;
+
+    const message =
+`🚨 НОВА ЗАЯВКА НА КУРС
+
+📌 Тариф: ${selectedTariff}
+💰 Вартість: ${selectedPrice}
+
+👤 ПІБ: ${name}
+📱 Telegram: ${tg}
+📞 Телефон: ${phone}
+📧 Email: ${email}
+🎂 Дата народження: ${dob}`;
+
+    try{
+        const response = await fetch(
+            `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,
+            {
+                method:"POST",
+                headers:{"Content-Type":"application/json"},
+                body:JSON.stringify({
+                    chat_id:CHAT_ID,
+                    text:message
+                })
+            }
+        );
+
+        if(!response.ok) throw new Error("Telegram error");
+
+        document.getElementById("modalBox").innerHTML = `
+            <div class="success">
+                <div class="success-icon">✓</div>
+                <h2>Заявку надіслано</h2>
+                <p class="modal-desc">
+                    Дякуємо! Дані успішно отримано. Очікуйте на зв'язок для підтвердження реєстрації.
+                </p>
+                <button class="cta" onclick="closeModal()">Закрити</button>
+            </div>
+        `;
+    }catch(error){
+        button.disabled = false;
+        button.textContent = "Надіслати заявку";
+        alert("Не вдалося надіслати заявку. Спробуйте ще раз.");
+    }
+});
+</script>
+
+</body>
+</html>
