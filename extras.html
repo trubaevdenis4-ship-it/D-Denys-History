@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Додаткові матеріали | ДЕНИС | ІСТОРІЯ З НУЛЯ | НМТ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --sidebar-bg: #131c2e;
+            --card-bg: #172136;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --accent: #6366f1;
+            --accent-gradient: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            --border: #223049;
+            --danger: #f43f5e;
+            --danger-bg: rgba(244, 63, 94, 0.1);
+            --success: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .dashboard-container {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            flex-direction: row-reverse;
+        }
+
+        .dashboard-content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+
+        .category-heading {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 30px 0 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-main);
+        }
+
+        /* Сітка для рекомендованих відео */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .video-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.2s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .video-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .video-frame-container {
+            position: relative;
+            width: 100%;
+            padding-top: 56.25%;
+            background-color: var(--bg-color);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .video-frame-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-card-content {
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            flex: 1;
+            justify-content: space-between;
+        }
+
+        .video-card-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-main);
+            line-height: 1.4;
+        }
+
+        .video-card-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* Загальна сітка інших матеріалів */
+        .extras-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+            padding-bottom: 40px;
+        }
+
+        .extra-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 16px;
+            transition: all 0.2s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .extra-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .card-icon {
+            font-size: 32px;
+            margin-bottom: 4px;
+        }
+
+        .card-info h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .card-info p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .card-btn {
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--accent);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.2s ease;
+            display: inline-block;
+        }
+
+        .card-btn:hover {
+            background: var(--accent-gradient);
+            color: white;
+            border-color: transparent;
+        }
+
+        /* Сайдбар */
+        .dashboard-sidebar {
+            width: 320px;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100vh;
+            padding: 25px 20px;
+            box-shadow: 5px 0 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .sidebar-top {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow-y: auto;
+            min-height: 0;
+            padding-right: 4px;
+        }
+
+        .sidebar-top::-webkit-scrollbar {
+            width: 4px;
+        }
+        .sidebar-top::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        .sidebar-logo {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 25px;
+            padding-left: 12px;
+            letter-spacing: -0.3px;
+            line-height: 1.4;
+            flex-shrink: 0;
+        }
+
+        .sidebar-logo span {
+            color: var(--accent);
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .nav-item a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            border-radius: 12px;
+            transition: all 0.25s ease;
+        }
+
+        .nav-item a:hover {
+            background-color: rgba(99, 102, 241, 0.1);
+            color: var(--text-main);
+        }
+
+        .nav-item.active a {
+            background: var(--accent-gradient);
+            color: var(--text-main);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .sidebar-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 15px;
+            margin-top: 15px;
+            flex-shrink: 0;
+        }
+
+        .nav-item.logout a {
+            color: var(--danger);
+        }
+
+        .nav-item.logout a:hover {
+            background-color: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        @media (max-width: 900px) {
+            body {
+                height: auto;
+                overflow: auto;
+            }
+            .dashboard-container {
+                flex-direction: column;
+            }
+            .dashboard-sidebar {
+                width: 100%;
+                height: auto;
+                padding: 20px;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+            .sidebar-top {
+                overflow-y: visible;
+            }
+            .dashboard-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Головна область вмісту -->
+        <main class="dashboard-content">
+            <h1 class="section-title">📂 Додаткові матеріали</h1>
+            <p class="section-subtitle">Корисні ресурси, карти, збірки портретів та архівні документи для підготовки до НМТ</p>
+
+            <!-- Блок Рекомендовані відео -->
+            <h2 class="category-heading">🔥 Рекомендовані відео та розбори</h2>
+            <div class="video-grid">
+                <!-- Відео 1 -->
+                <div class="video-card">
+                    <div class="video-frame-container">
+                        <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_1" title="Відео 1" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-card-content">
+                        <div>
+                            <div class="video-card-title">Розбір найскладніших тестів минулих років</div>
+                            <div class="video-card-desc">Аналіз типових пасток та складних запитань на НМТ.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Відео 2 -->
+                <div class="video-card">
+                    <div class="video-frame-container">
+                        <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_2" title="Відео 2" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-card-content">
+                        <div>
+                            <div class="video-card-title">Усі гетьмани України за 30 хвилин</div>
+                            <div class="video-card-desc">Швидке повторення ключових історичних постатей перед іспитом.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Відео 3 -->
+                <div class="video-card">
+                    <div class="video-frame-container">
+                        <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_3" title="Відео 3" allowfullscreen></iframe>
+                    </div>
+                    <div class="video-card-content">
+                        <div>
+                            <div class="video-card-title">Архітектура та карти: лайфхаки для запам'ятовування</div>
+                            <div class="video-card-desc">Як легко впізнавати собори й мапи без зупинки на зубріння.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Блок Основні матеріали -->
+            <h2 class="category-heading">📚 Інтерактивні збірки та карти</h2>
+            <div class="extras-grid">
+                <!-- Картка 1 -->
+                <div class="extra-card">
+                    <div>
+                        <div class="card-icon">🗺️</div>
+                        <div class="card-info">
+                            <h3>Історичні карти України</h3>
+                            <p>Колекція офіційних картографічних матеріалів, які обов'язково будуть на тестуванні НМТ.</p>
+                        </div>
+                    </div>
+                    <a href="#" class="card-btn" target="_blank">Відкрити матеріали</a>
+                </div>
+
+                <!-- Картка 2 -->
+                <div class="extra-card">
+                    <div>
+                        <div class="card-icon">👤</div>
+                        <div class="card-info">
+                            <h3>Альбом історичних діячів</h3>
+                            <p>Усі портрети видатних гетьманів, письменників, діячів культури та політиків для впізнавання.</p>
+                        </div>
+                    </div>
+                    <a href="#" class="card-btn" target="_blank">Переглянути альбом</a>
+                </div>
+
+                <!-- Картка 3 -->
+                <div class="extra-card">
+                    <div>
+                        <div class="card-icon">🏛️</div>
+                        <div class="card-info">
+                            <h3>Архітектурні пам'ятки</h3>
+                            <p>Збірка соборів, фортець, пам'ятників та споруд, які вимагаються програмою ЗНО/НМТ.</p>
+                        </div>
+                    </div>
+                    <a href="#" class="card-btn" target="_blank">Вивчати пам'ятки</a>
+                </div>
+
+                <!-- Картка 4 -->
+                <div class="extra-card">
+                    <div>
+                        <div class="card-icon">📜</div>
+                        <div class="card-info">
+                            <h3>Ключові дати та хронологія</h3>
+                            <p>Зручний збірник усіх найважливіших дат в історії України від найдавніших часів до сьогодення.</p>
+                        </div>
+                    </div>
+                    <a href="#" class="card-btn" target="_blank">Завантажити PDF</a>
+                </div>
+
+                <!-- Картка 5 -->
+                <div class="extra-card">
+                    <div>
+                        <div class="card-icon">🎧</div>
+                        <div class="card-info">
+                            <h3>Аудіолекції та подкасти</h3>
+                            <p>Добірка тематичних аудіоматеріалів для повторення матеріалу в дорозі чи під час відпочинку.</p>
+                        </div>
+                    </div>
+                    <a href="#" class="card-btn" target="_blank">Слухати записи</a>
+                </div>
+
+                <!-- Картка 6 -->
+                <div class="extra-card">
+                    <div>
+                        <div class="card-icon">💡</div>
+                        <div class="card-info">
+                            <h3>Методичні поради</h3>
+                            <p>Інструкції та лайфхаки щодо ефективного запам'ятовування складних тем і боротьби зі стресом на іспиті.</p>
+                        </div>
+                    </div>
+                    <a href="#" class="card-btn" target="_blank">Читати поради</a>
+                </div>
+            </div>
+        </main>
+
+        <!-- Сайдбар із активною вкладкою «Додаткові» -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-top">
+                <div class="sidebar-logo">
+                    ДЕНИС | ІСТОРІЯ З НУЛЯ | НМТ <span>Твій шлях до високого бала</span>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="dashboard.html">🏠 Головна</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="lesson.html">📚 Заняття</a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="extras.html">📂 Додаткові</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="schedule.html">📅 Розклад</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="tests.html">✍️ Пробні НМТ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="dashboard.html">📊 Статистика</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="payment.html">💳 Оплата</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="profile.html">⚙️ Профіль</a>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-bottom">
+                <ul class="nav-menu">
+                    <li class="nav-item logout">
+                        <a href="index.html">🚪 Вихід</a>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="Про курс ДЕНИС | ІСТОРІЯ З НУЛЯ | НМТ">
-<title>Про курс | ДЕНИС | ІСТОРІЯ З НУЛЯ | НМТ</title>
+<title>ДЕНИС | ІСТОРІЯ З НУЛЯ | НМТ</title>
 
 <style>
 :root{
@@ -176,7 +176,7 @@ h1{
 }
 
 .plan.featured::before{
-    content:"РЕКОМЕНДОВАНО";
+    content:"100% БЕЗКОШТОВНО";
     position:absolute;
     top:0;
     right:0;
@@ -443,6 +443,87 @@ input:focus{
     .home-link{display:block;width:100%;text-align:center}
     .tariffs{grid-template-columns:1fr}
 }
+
+/* === FREE PLAN 3D PRESENTATION === */
+.pricing{
+    grid-template-columns:minmax(0,760px);
+    justify-content:center;
+}
+
+.free-plan{
+    isolation:isolate;
+    transform-style:preserve-3d;
+    perspective:1200px;
+    background:
+        radial-gradient(circle at 15% 0%,rgba(34,211,238,.16),transparent 32%),
+        radial-gradient(circle at 90% 100%,rgba(139,92,246,.16),transparent 34%),
+        linear-gradient(145deg,rgba(17,27,45,.98),rgba(7,12,23,.98));
+    box-shadow:
+        0 30px 80px rgba(0,0,0,.34),
+        0 0 0 1px rgba(34,211,238,.05),
+        0 0 70px rgba(34,211,238,.06);
+}
+
+.free-plan::after{
+    content:"";
+    position:absolute;
+    inset:-1px;
+    z-index:-1;
+    border-radius:24px;
+    padding:1px;
+    background:linear-gradient(125deg,rgba(34,211,238,.75),rgba(139,92,246,.45),transparent 70%);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;
+    mask-composite:exclude;
+    pointer-events:none;
+}
+
+.free-plan:hover{
+    transform:translateY(-9px) rotateX(1deg) rotateY(-1deg);
+    box-shadow:
+        0 40px 100px rgba(0,0,0,.48),
+        0 0 65px rgba(34,211,238,.12);
+}
+
+.free-plan .plan-icon{
+    animation:floatIcon 3.5s ease-in-out infinite;
+    box-shadow:0 0 30px rgba(34,211,238,.10);
+}
+
+.free-plan .price{
+    background:linear-gradient(90deg,#fff,#67e8f9,#a78bfa);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.free-plan .features li{
+    transition:transform .22s ease,color .22s ease;
+}
+
+.free-plan .features li:hover{
+    transform:translateX(5px);
+    color:#fff;
+}
+
+@keyframes floatIcon{
+    0%,100%{transform:translateY(0) rotate(0deg)}
+    50%{transform:translateY(-5px) rotate(2deg)}
+}
+
+@media(max-width:800px){
+    .pricing{grid-template-columns:1fr}
+}
+
+@media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{
+        animation-duration:.01ms !important;
+        animation-iteration-count:1 !important;
+        scroll-behavior:auto !important;
+        transition-duration:.01ms !important;
+    }
+}
+
 </style>
 </head>
 
@@ -459,27 +540,25 @@ input:focus{
 
 <section class="hero">
     <div class="eyebrow">Навчальна програма</div>
-    <h1>Обери формат, який підходить саме тобі</h1>
+    <h1>Безкоштовне навчання з історії</h1>
     <p>
-        Системна підготовка з історії України з навчальними матеріалами,
-        практикою та інструментами для контролю власного прогресу.
+        Повна навчальна програма з історії України з матеріалами, практикою та інструментами для контролю прогресу.
     </p>
 </section>
 
 <section>
     <div class="section-title">
-        <h2>Формати навчання</h2>
-        <p>Обери рівень підтримки та формат роботи протягом навчального року.</p>
+        <h2>Що входить у безкоштовний доступ</h2>
+        <p>Усі основні інструменти курсу зібрані в одному форматі.</p>
     </div>
 
     <div class="pricing">
-
-        <article class="plan featured">
+        <article class="plan featured free-plan">
             <div class="plan-head">
-                <div class="plan-icon">👨‍🏫</div>
-                <h3>Навчання з викладачем</h3>
-                <div class="plan-subtitle">Для тих, кому потрібна системна підтримка</div>
-                <div class="price">860 грн <small>/ місяць</small></div>
+                <div class="plan-icon">🎓</div>
+                <h3>Безкоштовний тариф</h3>
+                <div class="plan-subtitle">Повний доступ до навчальної програми без оплати</div>
+                <div class="price">0 грн <small>/ місяць</small></div>
             </div>
 
             <ul class="features">
@@ -500,38 +579,10 @@ input:focus{
                 <li>Система призів за активність, прогрес та успішне навчання.</li>
             </ul>
 
-            <button class="cta" onclick="openModal('Навчання з викладачем', '860 грн/місяць')">
-                Забронювати місце
+            <button class="cta" onclick="openModal('Безкоштовний тариф', '0 грн/місяць')">
+                Отримати доступ
             </button>
         </article>
-
-        <article class="plan">
-            <div class="plan-head">
-                <div class="plan-icon">💻</div>
-                <h3>Самостійне навчання</h3>
-                <div class="plan-subtitle">Для тих, хто хоче навчатися у власному темпі</div>
-                <div class="price">460 грн <small>/ місяць</small></div>
-            </div>
-
-            <ul class="features">
-                <li>Навчання з вересня до кінця травня.</li>
-                <li>Матеріали надсилаються двічі на тиждень.</li>
-                <li>Щомісячна імітація НМТ.</li>
-                <li>Доступ до матеріалів у приватному Telegram-каналі.</li>
-                <li>Конспекти та шпаргалки.</li>
-                <li>Онлайн-картки.</li>
-                <li>Подкасти до кожної теми.</li>
-                <li>Telegram-бот курсу.</li>
-                <li>50 тестів у Telegram до кожної теми або підтеми.</li>
-                <li>Авторські лайфхаки.</li>
-                <li>Допомога викладача 24/7.</li>
-            </ul>
-
-            <button class="cta secondary" onclick="openModal('Самостійне навчання', '460 грн/місяць')">
-                Забронювати місце
-            </button>
-        </article>
-
     </div>
 </section>
 
@@ -563,18 +614,8 @@ input:focus{
         <button class="close" onclick="closeModal()" aria-label="Закрити">&times;</button>
 
         <h2>Заявка на навчання</h2>
-        <p class="modal-desc">Заповни форму — після отримання заявки з тобою зв'яжуться для підтвердження реєстрації.</p>
-
-        <div class="tariffs">
-            <button class="tariff active" id="teacherTariff" onclick="chooseTariff('Навчання з викладачем','860 грн/місяць')">
-                З викладачем<br>860 грн
-            </button>
-            <button class="tariff" id="selfTariff" onclick="chooseTariff('Самостійне навчання','460 грн/місяць')">
-                Самостійне<br>460 грн
-            </button>
-        </div>
-
-        <form id="regForm">
+        <p class="modal-desc">Заповни форму — після отримання заявки з тобою зв'яжуться для підтвердження доступу.</p>
+<form id="regForm">
             <input type="hidden" id="tariff">
             <input type="text" id="name" placeholder="Прізвище, ім'я, по батькові" required>
             <input type="text" id="tg" placeholder="Нік у Telegram (наприклад, @username)" required>
@@ -595,34 +636,19 @@ input:focus{
 const BOT_TOKEN = "8751881069:AAHaXiEV8U1MVR-xY9SAoMorSz2CY8aCRtY";
 const CHAT_ID = "6158175067";
 
-let selectedTariff = "Навчання з викладачем";
-let selectedPrice = "860 грн/місяць";
+let selectedTariff = "Безкоштовний тариф";
+let selectedPrice = "0 грн/місяць";
 
-function openModal(tariff, price){
+function openModal(tariff = "Безкоштовний тариф", price = "0 грн/місяць"){
     selectedTariff = tariff;
     selectedPrice = price;
     document.getElementById("modal").classList.add("show");
-    updateTariffButtons();
 }
 
 function closeModal(){
     document.getElementById("modal").classList.remove("show");
 }
 
-function chooseTariff(tariff, price){
-    selectedTariff = tariff;
-    selectedPrice = price;
-    updateTariffButtons();
-}
-
-function updateTariffButtons(){
-    document.getElementById("teacherTariff").classList.toggle(
-        "active", selectedTariff === "Навчання з викладачем"
-    );
-    document.getElementById("selfTariff").classList.toggle(
-        "active", selectedTariff === "Самостійне навчання"
-    );
-}
 
 document.getElementById("modal").addEventListener("click", function(e){
     if(e.target === this) closeModal();

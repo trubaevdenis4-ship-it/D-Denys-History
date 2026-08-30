@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Доступ до курсу ДЕНИС | ІСТОРІЯ З НУЛЯ | НМТ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --sidebar-bg: #131c2e;
+            --card-bg: #172136;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --accent: #6366f1;
+            --accent-gradient: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            --border: #223049;
+            --danger: #f43f5e;
+            --danger-bg: rgba(244, 63, 94, 0.1);
+            --success: #10b981;
+            --success-bg: rgba(16, 185, 129, 0.1);
+            --accent-gold: #fbbf24;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .dashboard-container {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            flex-direction: row-reverse;
+        }
+
+        .dashboard-content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .center-wrapper {
+            width: 100%;
+            max-width: 480px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: var(--accent-gold);
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .price-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--success);
+            border-radius: 16px;
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.1);
+        }
+
+        .badge {
+            position: absolute;
+            top: -12px;
+            right: 25px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 4px 14px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            background: var(--success);
+            color: white;
+        }
+
+        .price-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            color: var(--text-main);
+        }
+
+        .price-amount {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--success);
+            margin-bottom: 25px;
+        }
+
+        .price-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .price-features li {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .price-features li::before {
+            content: "✓";
+            color: var(--success);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .dashboard-sidebar {
+            width: 320px;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100vh;
+            padding: 25px 20px;
+            box-shadow: 5px 0 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .sidebar-top {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow-y: auto;
+            min-height: 0;
+            padding-right: 4px;
+        }
+
+        .sidebar-logo {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 25px;
+            padding-left: 12px;
+            letter-spacing: -0.3px;
+            line-height: 1.4;
+            flex-shrink: 0;
+        }
+
+        .sidebar-logo span {
+            color: var(--accent);
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .nav-item a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            border-radius: 12px;
+            transition: all 0.25s ease;
+        }
+
+        .nav-item a:hover {
+            background-color: rgba(99, 102, 241, 0.1);
+            color: var(--text-main);
+        }
+
+        .nav-item.active a {
+            background: var(--accent-gradient);
+            color: var(--text-main);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .sidebar-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 15px;
+            margin-top: 15px;
+            flex-shrink: 0;
+        }
+
+        .nav-item.logout a {
+            color: var(--danger);
+        }
+
+        .nav-item.logout a:hover {
+            background-color: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        @media (max-width: 900px) {
+            body {
+                height: auto;
+                overflow: auto;
+            }
+            .dashboard-container {
+                flex-direction: column;
+            }
+            .dashboard-sidebar {
+                width: 100%;
+                height: auto;
+                padding: 20px;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+            .dashboard-content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <main class="dashboard-content">
+            <div class="center-wrapper">
+                <header>
+                    <h1>💳 Доступ до курсу</h1>
+                    <p>За зекономлені гроші після НМТ можеш поїхати відпочивати 😎</p>
+                </header>
+
+                <div class="price-card">
+                    <div class="badge">100% Безкоштовно</div>
+                    <div>
+                        <h3>Безкоштовний курс</h3>
+                        <div class="price-amount">0 ₴</div>
+                        <ul class="price-features">
+                            <li>Повний доступ до всіх матеріалів занять</li>
+                            <li>Пробні тести НМТ без обмежень</li>
+                            <li>Збереження історії результатів та статистики</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-top">
+                <div class="sidebar-logo">
+                    ДЕЙНІС | FLASH_HISTORY_PRO <span>Твій шлях до 200 балів</span>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="dashboard.html">🏠 Головна</a></li>
+                    <li class="nav-item"><a href="lesson.html">📚 Заняття</a></li>
+                    <li class="nav-item"><a href="extras.html">📂 Додаткові</a></li>
+                    <li class="nav-item"><a href="schedule.html">📅 Розклад</a></li>
+                    <li class="nav-item"><a href="tests.html">✍️ Пробні НМТ</a></li>
+                    <li class="nav-item"><a href="statistics.html">📊 Статистика</a></li>
+                    <li class="nav-item active"><a href="payment.html">💳 Оплата</a></li>
+                    <li class="nav-item"><a href="profile.html">⚙️ Профіль</a></li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-bottom">
+                <ul class="nav-menu">
+                    <li class="nav-item logout">
+                    </li><a href="index.html" onclick="handleLogout(event)">🚪 Вихід</a>
+                </ul>
+            </div>
+        </aside>
+    </div>
+</body>
+</html>

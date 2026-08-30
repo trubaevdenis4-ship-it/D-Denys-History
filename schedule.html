@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Розклад занять | ДЕНИС | ІСТОРІЯ З НУЛЯ | НМТ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --sidebar-bg: #131c2e;
+            --card-bg: #172136;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --accent: #6366f1;
+            --accent-gradient: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            --border: #223049;
+            --danger: #f43f5e;
+            --danger-bg: rgba(244, 63, 94, 0.1);
+            --success: #10b981;
+            --success-bg: rgba(16, 185, 129, 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .dashboard-container {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            flex-direction: row-reverse;
+        }
+
+        .dashboard-content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        /* Блоки місяців */
+        .month-section {
+            margin-bottom: 40px;
+        }
+
+        .month-header {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+        }
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 16px;
+        }
+
+        .schedule-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .schedule-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .schedule-card.practice {
+            border-color: rgba(16, 185, 129, 0.4);
+            background: linear-gradient(135deg, var(--card-bg) 0%, rgba(16, 185, 129, 0.05) 100%);
+        }
+
+        .lesson-info {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .lesson-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-main);
+            line-height: 1.4;
+        }
+
+        .lesson-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 13px;
+            color: var(--text-muted);
+            flex-wrap: wrap;
+        }
+
+        .meta-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+
+        .practice-tag {
+            background: var(--success-bg);
+            color: var(--success);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+            width: fit-content;
+        }
+
+        /* Сайдбар */
+        .dashboard-sidebar {
+            width: 320px;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100vh;
+            padding: 25px 20px;
+            box-shadow: 5px 0 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .sidebar-top {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow-y: auto;
+            min-height: 0;
+            padding-right: 4px;
+        }
+
+        .sidebar-top::-webkit-scrollbar {
+            width: 4px;
+        }
+        .sidebar-top::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        .sidebar-logo {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 25px;
+            padding-left: 12px;
+            letter-spacing: -0.3px;
+            line-height: 1.4;
+            flex-shrink: 0;
+        }
+
+        .sidebar-logo span {
+            color: var(--accent);
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .nav-item a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            border-radius: 12px;
+            transition: all 0.25s ease;
+        }
+
+        .nav-item a:hover {
+            background-color: rgba(99, 102, 241, 0.1);
+            color: var(--text-main);
+        }
+
+        .nav-item.active a {
+            background: var(--accent-gradient);
+            color: var(--text-main);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .sidebar-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 15px;
+            margin-top: 15px;
+            flex-shrink: 0;
+        }
+
+        .nav-item.logout a {
+            color: var(--danger);
+        }
+
+        .nav-item.logout a:hover {
+            background-color: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        @media (max-width: 900px) {
+            body {
+                height: auto;
+                overflow: auto;
+            }
+            .dashboard-container {
+                flex-direction: column;
+            }
+            .dashboard-sidebar {
+                width: 100%;
+                height: auto;
+                padding: 20px;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+            .sidebar-top {
+                overflow-y: visible;
+            }
+            .dashboard-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Основний контент сторінки -->
+        <main class="dashboard-content">
+            <h1 class="section-title">📅 Календарний розклад занять</h1>
+            <p class="section-subtitle">Повний курс підготовки до НМТ з історії України (вересень 2026 — травень 2027)</p>
+
+            <!-- ВЕРЕСЕНЬ 2026 -->
+            <div class="month-section">
+                <div class="month-header">🟢 ВЕРЕСЕНЬ 2026</div>
+                <div class="schedule-grid">
+                    <div class="schedule-card">
+                        <div class="lesson-info">
+                            <div class="lesson-title">УРОК 01 — Вступ до історії України. Стародавня історія України (ч. 1)</div>
+                        </div>
+                        <div class="lesson-meta">
+                            <span class="meta-tag">📅 1 вересня (вівторок)</span>
+                            <span class="meta-tag">🕡 18:30</span>
+                        </div>
+                    </div>
+                    <div class="schedule-card">
+                        <div class="lesson-info">
+                            <div class="lesson-title">УРОК 02 — Стародавня історія України (ч. 2)</div>
+                        </div>
+                        <div class="lesson-meta">
+                            <span class="meta-tag">📅 3 вересня (четвер)</span>
+                            <span class="meta-tag">🕡 18:30</span>
+                        </div>
+                    </div>
+                    <div class="schedule-card">
+                        <div class="lesson-info">
+                            <div class="lesson-title">УРОК 03 — Русь-Україна за перших князів</div>
+                        </div>
+                        <div class="lesson-meta">
+                            <span class="meta-tag">📅 8 вересня (вівторок)</span>
+                            <span class="meta-tag">🕡 18:30</span>
+                        </div>
+                    </div>
+                    <div class="schedule-card">
+                        <div class="lesson-info">
+                            <div class="lesson-title">УРОК 04 — Русь-Україна в роки розквіту</div>
+                        </div>
+                        <div class="lesson-meta">
+                            <span class="meta-tag">📅 10 вересня (четвер)</span>
+                            <span class="meta-tag">🕡 18:30</span>
+                        </div>
+                    </div>
+                    <div class="schedule-card">
+                        <div class="lesson-info">
+                            <div class="lesson-title">УРОК 05 — Русь-Україна в період роздробленості</div>
+                        </div>
+                        <div class="lesson-meta">
+                            <span class="meta-tag">📅 15 вересня (вівторок)</span>
+                            <span class="meta-tag">🕡 18:30</span>
+                        </div>
+                    </div>
+                    <div class="schedule-card">
+                        <div class="lesson-info">
+                            <div class="lesson-title">УРОК 06 — Монголо-татарська навала. Галицько-Волинська держава</div>
+                        </div>
+                        <div class="lesson-meta">
+                            <span class="meta-tag">📅 17 вересня (четвер)</span>
+                            <span class="meta-tag">🕡 18:30</span>
+                        </div>
+                    </div>
+                    <div class="schedule-card">
+                        <div class="lesson-info">
+                            <div class="lesson-title">УРОК 07 — Галицько-Волинська держава після Данила Галицького</div>
+                        </div>
+                        <div class="lesson-meta">
+                            <span class="meta-tag">📅 22 вересня (вівторок)</span>
+                            <span class="meta-tag">🕡 18:30</span>
+                        </div>
+                    </div>
+                    <div class="schedule-card">
+                        <div class="lesson-info">
+                            <div class="lesson-title">УРОК 08 — Руські удільні князівства в складі іноземних держав</div>
+                        </div>
+                        <div class="lesson-meta">
+                            <span class="meta-tag">📅 24 вересня (четвер)</span>
+                            <span class="meta-tag">🕡 18:30</span>
+                        </div>
+                    </div>
+                    <div class="schedule-card">
+                        <div class="lesson-info">
+                            <div class="lesson-title">УРОК 09 — Кримське ханство. Соціально-економічне життя та культура XIV–XVI ст.</div>
+                        </div>
+                        <div class="lesson-meta">
+                            <span class="meta-tag">📅 29 вересня (вівторок)</span>
+                            <span class="meta-tag">🕡 18:30</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ЖОВТЕНЬ 2026 -->
+            <div class="month-section">
+                <div class="month-header">🟢 ЖОВТЕНЬ 2026</div>
+                <div class="schedule-grid">
+                    <div class="schedule-card">
+                        <div class="lesson-info"><div class="lesson-title">УРОК 10 — Українські землі в складі Речі Посполитої (XVI ст.)</div></div>
+                        <div class="lesson-meta"><span class="meta-tag">📅 1 жовтня (четвер)</span><span class="meta-tag">🕡 18:30</span></div>
+                    </div>
+                    <div class="schedule-card">
+                        <div class="lesson-info"><div class="lesson-title">УРОК 11 — Виникнення українського козацтва. Перші повстання</div></div>
+                        <div class="lesson-meta"><span class="meta-tag">📅 6 жовтня (вівторок)</span><span class="meta-tag">🕡 18:30</span></div>
+                    </div>
+                    <div class="schedule-card">
+                        <div class="lesson-info"><div class="lesson-title">УРОК 12 — Українські землі у складі Речі Посполитої (перша пол. XVII ст.)</div></div>
+                        <div class="lesson-meta"><span class="meta-tag">📅 8 жовтня (четвер)</span><span class="meta-tag">🕡 18:30</span></div>
+                    </div>
+                    <div class="schedule-card">
+                        <div class="lesson-info"><div class="lesson-title">УРОК 13 — Національно-визвольна війна середини XVII ст.</div></div>
+                        <div class="lesson-meta"><span class="meta-tag">📅 13 жовтня (вівторок)</span><span class="meta-tag">🕡 18:30</span></div>
+                    </div>
+                    <div class="schedule-card">
+                        <div class="lesson-info"><div class="lesson-title">УРОК 14 — Українські землі у другій половині 50-х – 1672 р.</div></div>
+                        <div class="lesson-meta"><span class="meta-tag">📅 15 жовтня (четвер)</span><span class="meta-tag">🕡 18:30</span></div>
+                    </div>
+                    <div class="schedule-card">
+                        <div class="lesson-info"><div class="lesson-title">УРОК 15 — Українські землі 1672-1687 рр. Запорізька Січ, Слобожанщина</div></div>
+                        <div class="lesson-meta"><span class="meta-tag">📅 20 жовтня (вівторок)</span><span class="meta-tag">🕡 18:30</span></div>
+                    </div>
+                    <div class="schedule-card">
+                        <div class="lesson-info"><div class="lesson-title">УРОК 16 — Іван Мазепа. Пилип Орлик</div></div>
+                        <div class="lesson-meta"><span class="meta-tag">📅 22 жовтня (четвер)</span><span class="meta-tag">🕡 18:30</span></div>
+                    </div>
+                    <div class="schedule-card">
+                        <div class="lesson-info"><div class="lesson-title">УРОК 17 — Українські землі на поч. XVIII ст. Культура</div></div>
+                        <div class="lesson-meta"><span class="meta-tag">📅 27 жовтня (вівторок)</span><span class="meta-tag">🕡 18:30</span></div>
+                    </div>
+                    <div class="schedule-card">
+                        <div class="lesson-info"><div class="lesson-title">УРОК 18 — Українські землі у другій пол. XVIII ст. у складі Рімперії</div></div>
+                        <div class="lesson-meta"><span class="meta-tag">📅 29 жовтня (четвер)</span><span class="meta-tag">🕡 18:30</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ЛИСТОПАД 2026 -->
+            <div class="month-section">
+                <div class="month-header">🟢 ЛИСТОПАД 2026</div>
+                <div class="schedule-grid">
+                    <div class="schedule-card">
+                        <div class="lesson-info"><div class="lesson-title">УРОК 19 — Українські землі у другій пол. XVIII ст. у складі Речі Посполитої</div></div>
+                        <div class="lesson-meta"><span class="meta-tag">📅 3 листопада (вівторок)</span><span class="meta-tag">🕡 18:30</span></div>
+                    </div>
+                    <div class="schedule-card">
+                        <div class="lesson-info"><div class="lesson-title">УРОК 20 — Українські землі у складі Російської імперії на поч. XIX ст.</div></div>
+                        <div class="lesson-meta"><span class="meta-tag">📅 5 листопада (четвер)</span><span class="meta-tag">🕡 18:30</span></div>
+                    </div>
+                    <div class="schedule-card">
+                        <div class="lesson-info"><div class="lesson-title">УРОК 21 — Українські землі у складі Російської імперії на поч. XIX ст. (ч. 2)</div></div>
+                        <div class="lesson-meta"><span class="meta-tag">📅 10 листопада (вівторок)</span><span class="meta-tag">🕡 18:30</span></div>
+                    </div>
+                    <div class="schedule-card">
+                        <div class="lesson-info"><div class="lesson-title">УРОК 22 — Українські землі в складі Австрійської імперії (перша пол. XIX ст.)</div></div>
+                        <div class="lesson-meta"><span class="meta-tag">📅 12 листопада (четвер)</span><span class="meta-tag">🕡 18:30</span></div>
+                    </div>
+                    <div class="schedule-card">
+                        <div class="lesson-info"><div class="lesson-title">УРОК 23 — Українські землі у складі Російської імперії (друга пол. XIX ст.)</div></div>
+                        <div class="lesson-meta"><span class="meta-tag">📅 17 листопада (вівторок)</span><span class="meta-tag">🕡 18:30</span></div>
+                    </div>
+                    <div class="schedule-card">
+                        <div class="lesson-info"><div class="lesson-title">УРОК 24 — Українські землі у складі Австро-Угорщини (друга пол. XIX ст.)</div></div>
+                        <div class="lesson-meta"><span class="meta-tag">📅 19 листопада (четвер)</span><span class="meta-tag">🕡 18:30</span></div>
+                    </div>
+                    <div class="schedule-card">
+                        <div class="lesson-info"><div class="lesson-title">УРОК 25 — Культура XIX ст.</div></div>
+                        <div class="lesson-meta"><span class="meta-tag">📅 24 листопада (вівторок)</span><span class="meta-tag">🕡 18:30</span></div>
+                    </div>
+                    <div class="schedule-card">
+                        <div class="lesson-info"><div class="lesson-title">УРОК 26 — Українські землі у складі Російської імперії на поч. ХХ ст.</div></div>
+                        <div class="lesson-meta"><span class="meta-tag">📅 26 листопада (четвер)</span><span class="meta-tag">🕡 18:30</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ГРУДЕНЬ 2026 -->
+            <div class="month-section">
+                <div class="month-header">🟢 ГРУДЕНЬ 2026</div>
+                <div class="schedule-grid">
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 27 — Українські землі у складі Австро-Угорщини на поч. ХХ ст.</div></div><div class="lesson-meta"><span class="meta-tag">📅 1 грудня (вівторок)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 28 — Україна у Першій світовій війні</div></div><div class="lesson-meta"><span class="meta-tag">📅 3 грудня (четвер)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 29 — Початок української революції</div></div><div class="lesson-meta"><span class="meta-tag">📅 8 грудня (вівторок)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 30 — Революційні події 1917-1918 рр. Держава Скоропадського</div></div><div class="lesson-meta"><span class="meta-tag">📅 10 грудня (четвер)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 31 — Розгортання подій 1918-1919 рр. Директорія УНР. ЗУНР</div></div><div class="lesson-meta"><span class="meta-tag">📅 15 грудня (вівторок)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 32 — Боротьба за відновлення державності 1919-1921</div></div><div class="lesson-meta"><span class="meta-tag">📅 17 грудня (четвер)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 33 — Комуністичний режим: НЕП, голод, утворення СРСР</div></div><div class="lesson-meta"><span class="meta-tag">📅 22 грудня (вівторок)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 34 — Тоталітарний режим: Українізація, культура</div></div><div class="lesson-meta"><span class="meta-tag">📅 24 грудня (четвер)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 35 — Індустріалізація, колективізація</div></div><div class="lesson-meta"><span class="meta-tag">📅 29 грудня (вівторок)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 36 — Репресії, соціально-економічне та культурне життя</div></div><div class="lesson-meta"><span class="meta-tag">📅 31 грудня (четвер)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                </div>
+            </div>
+
+            <!-- СІЧЕНЬ 2027 -->
+            <div class="month-section">
+                <div class="month-header">🟢 СІЧЕНЬ 2027</div>
+                <div class="schedule-grid">
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 37 — Західноукраїнські землі у міжвоєнний період</div></div><div class="lesson-meta"><span class="meta-tag">📅 5 січня (вівторок)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 38 — Початок Другої світової війни 1939-1941</div></div><div class="lesson-meta"><span class="meta-tag">📅 7 січня (четвер)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 39 — Друга світова. Окупаційний режим. Рух опору</div></div><div class="lesson-meta"><span class="meta-tag">📅 12 січня (вівторок)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 40 — Друга світова. Визволення УРСР. Культура</div></div><div class="lesson-meta"><span class="meta-tag">📅 14 січня (четвер)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 41 — Україна в перші повоєнні роки</div></div><div class="lesson-meta"><span class="meta-tag">📅 19 січня (вівторок)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 42 — Західноукраїнські землі у перші повоєнні роки</div></div><div class="lesson-meta"><span class="meta-tag">📅 21 січня (четвер)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 43 — Україна в умовах десталінізації</div></div><div class="lesson-meta"><span class="meta-tag">📅 26 січня (вівторок)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 44 — Економічне та культурне життя в умовах "відлиги"</div></div><div class="lesson-meta"><span class="meta-tag">📅 28 січня (четвер)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                </div>
+            </div>
+
+            <!-- ЛЮТИЙ 2027 -->
+            <div class="month-section">
+                <div class="month-header">🟢 ЛЮТИЙ 2027</div>
+                <div class="schedule-grid">
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 45 — Україна в період кризи радянської системи</div></div><div class="lesson-meta"><span class="meta-tag">📅 2 лютого (вівторок)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 46 — Дисидентський рух та культура (період "застою")</div></div><div class="lesson-meta"><span class="meta-tag">📅 4 лютого (четвер)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 47 — "Перебудова" і гласність</div></div><div class="lesson-meta"><span class="meta-tag">📅 9 лютого (вівторок)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 48 — Національно-демократичний рух 1989-1991</div></div><div class="lesson-meta"><span class="meta-tag">📅 11 лютого (четвер)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 49 — Здобуття Україною незалежності</div></div><div class="lesson-meta"><span class="meta-tag">📅 16 лютого (вівторок)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 50 — Президентство Кравчука і Кучми</div></div><div class="lesson-meta"><span class="meta-tag">📅 18 лютого (четвер)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 51 — Президентство Ющенка та Януковича</div></div><div class="lesson-meta"><span class="meta-tag">📅 23 лютого (вівторок)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 52 — Рос.-укр. війна. Президентство Порошенка та Зеленського</div></div><div class="lesson-meta"><span class="meta-tag">📅 25 лютого (четвер)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                </div>
+            </div>
+
+            <!-- БЕРЕЗЕНЬ 2027 -->
+            <div class="month-section">
+                <div class="month-header">🟢 БЕРЕЗЕНЬ 2027</div>
+                <div class="schedule-grid">
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 53 — Вступ до історії України</div></div><div class="lesson-meta"><span class="meta-tag">📅 1 березня (понеділок)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 54 — Стародавня історія України</div></div><div class="lesson-meta"><span class="meta-tag">📅 3 березня (середа)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 55 — Русь-Україна (Київська держава)</div></div><div class="lesson-meta"><span class="meta-tag">📅 5 березня (п'ятниця)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 56 — Королівство Руське. Монгольська навала</div></div><div class="lesson-meta"><span class="meta-tag">📅 8 березня (понеділок)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 57 — Руські удільні князівства. Кримське ханство</div></div><div class="lesson-meta"><span class="meta-tag">📅 10 березня (середа)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 58 — Українські землі у складі Речі Посполитої (XVI ст.)</div></div><div class="lesson-meta"><span class="meta-tag">📅 12 березня (п'ятниця)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 59 — Українські землі у складі Речі Посполитої (І пол. XVII ст.)</div></div><div class="lesson-meta"><span class="meta-tag">📅 15 березня (понеділок)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 60 — Національно-визвольна війна</div></div><div class="lesson-meta"><span class="meta-tag">📅 17 березня (середа)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 61 — Козацька Україна (Руїна)</div></div><div class="lesson-meta"><span class="meta-tag">📅 19 березня (п'ятниця)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 62 — Українські землі наприкінці XVII — І пол. XVIII ст.</div></div><div class="lesson-meta"><span class="meta-tag">📅 22 березня (понеділок)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 63 — Українські землі в другій половині XVIII ст.</div></div><div class="lesson-meta"><span class="meta-tag">📅 24 березня (середа)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 64 — Українські землі у складі Російської імперії</div></div><div class="lesson-meta"><span class="meta-tag">📅 26 березня (п'ятниця)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 65 — Українські землі у складі Австрійської імперії</div></div><div class="lesson-meta"><span class="meta-tag">📅 29 березня (понеділок)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 66 — Культура України кінця XVIII — І пол. XIX ст.</div></div><div class="lesson-meta"><span class="meta-tag">📅 31 березня (середа)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                </div>
+            </div>
+
+            <!-- КВІТЕНЬ 2027 -->
+            <div class="month-section">
+                <div class="month-header">🟢 КВІТЕНЬ 2027</div>
+                <div class="schedule-grid">
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 67 — Українські землі у складі Російської імперії (ІІ пол. XIX ст.)</div></div><div class="lesson-meta"><span class="meta-tag">📅 2 квітня (п'ятниця)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 68 — Українські землі у складі Австро-Угорщини</div></div><div class="lesson-meta"><span class="meta-tag">📅 5 квітня (понеділок)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 69 — Культура України ІІ пол. XIX — поч. XX ст.</div></div><div class="lesson-meta"><span class="meta-tag">📅 7 квітня (середа)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 70 — Українські землі у складі Російської імперії (1900–1914)</div></div><div class="lesson-meta"><span class="meta-tag">📅 9 квітня (п'ятниця)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 71 — Українські землі у складі Австро-Угорщини (1900–1914)</div></div><div class="lesson-meta"><span class="meta-tag">📅 12 квітня (понеділок)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 72 — Україна в роки Першої світової війни</div></div><div class="lesson-meta"><span class="meta-tag">📅 14 квітня (середа)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 73 — Початок Української революції</div></div><div class="lesson-meta"><span class="meta-tag">📅 16 квітня (п'ятниця)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 74 — Розгортання Української революції</div></div><div class="lesson-meta"><span class="meta-tag">📅 19 квітня (понеділок)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 75 — Встановлення комуністичного тоталітарного режиму</div></div><div class="lesson-meta"><span class="meta-tag">📅 21 квітня (середа)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 76 — Утвердження більшовицького тоталітарного режиму</div></div><div class="lesson-meta"><span class="meta-tag">📅 23 квітня (п'ятниця)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 77 — Західноукраїнські землі в міжвоєнний період</div></div><div class="lesson-meta"><span class="meta-tag">📅 26 квітня (понеділок)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 78 — Україна в роки Другої світової війни</div></div><div class="lesson-meta"><span class="meta-tag">📅 28 квітня (середа)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 79 — Україна в перші повоєнні роки</div></div><div class="lesson-meta"><span class="meta-tag">📅 30 квітня (п'ятниця)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                </div>
+            </div>
+
+            <!-- ТРАВЕНЬ 2027 -->
+            <div class="month-section">
+                <div class="month-header">🟢 ТРАВЕНЬ 2027</div>
+                <div class="schedule-grid">
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 80 — Україна в умовах десталінізації</div></div><div class="lesson-meta"><span class="meta-tag">📅 3 травня (понеділок)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 81 — Україна в період загострення кризи радянської системи</div></div><div class="lesson-meta"><span class="meta-tag">📅 5 травня (середа)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 82 — Відновлення незалежності України</div></div><div class="lesson-meta"><span class="meta-tag">📅 7 травня (п'ятниця)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 83 — Становлення України як незалежної держави</div></div><div class="lesson-meta"><span class="meta-tag">📅 10 травня (понеділок)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    <div class="schedule-card"><div class="lesson-info"><div class="lesson-title">УРОК 84 — Творення нової України</div></div><div class="lesson-meta"><span class="meta-tag">📅 12 травня (середа)</span><span class="meta-tag">🕡 18:30</span></div></div>
+                    
+                    <!-- Блоки практики НМТ (виділені стильним зеленим акцентом) -->
+                    <div class="schedule-card practice">
+                        <div class="lesson-info">
+                            <span class="practice-tag">✍️ Практика НМТ</span>
+                            <div class="lesson-title">ПРАКТИКА НМТ №1 (теми 1–8)</div>
+                        </div>
+                        <div class="lesson-meta"><span class="meta-tag">📅 14 травня (п'ятниця)</span><span class="meta-tag">🕡 18:30</span></div>
+                    </div>
+                    <div class="schedule-card practice">
+                        <div class="lesson-info">
+                            <span class="practice-tag">✍️ Практика НМТ</span>
+                            <div class="lesson-title">ПРАКТИКА НМТ №2 (теми 9–16)</div>
+                        </div>
+                        <div class="lesson-meta"><span class="meta-tag">📅 17 травня (понеділок)</span><span class="meta-tag">🕡 18:30</span></div>
+                    </div>
+                    <div class="schedule-card practice">
+                        <div class="lesson-info">
+                            <span class="practice-tag">✍️ Практика НМТ</span>
+                            <div class="lesson-title">ПРАКТИКА НМТ №3 (теми 17–24)</div>
+                        </div>
+                        <div class="lesson-meta"><span class="meta-tag">📅 19 травня (середа)</span><span class="meta-tag">🕡 18:30</span></div>
+                    </div>
+                    <div class="schedule-card practice">
+                        <div class="lesson-info">
+                            <span class="practice-tag">✍️ Практика НМТ</span>
+                            <div class="lesson-title">ПРАКТИКА НМТ №4 (повний варіант НМТ + розбір)</div>
+                        </div>
+                        <div class="lesson-meta"><span class="meta-tag">📅 21 травня (п'ятниця)</span><span class="meta-tag">🕡 18:30</span></div>
+                    </div>
+                    <div class="schedule-card practice">
+                        <div class="lesson-info">
+                            <span class="practice-tag">✍️ Практика НМТ</span>
+                            <div class="lesson-title">ПРАКТИКА НМТ — Додатковий інтенсив</div>
+                        </div>
+                        <div class="lesson-meta"><span class="meta-tag">📅 24 травня (понеділок)</span><span class="meta-tag">🕡 18:30</span></div>
+                    </div>
+                    <div class="schedule-card practice">
+                        <div class="lesson-info">
+                            <span class="practice-tag">✍️ Практика НМТ</span>
+                            <div class="lesson-title">ПРАКТИКА НМТ №5 (теми 17–24)</div>
+                        </div>
+                        <div class="lesson-meta"><span class="meta-tag">📅 26 травня (середа)</span><span class="meta-tag">🕡 18:30</span></div>
+                    </div>
+                    <div class="schedule-card practice">
+                        <div class="lesson-info">
+                            <span class="practice-tag">✍️ Практика НМТ</span>
+                            <div class="lesson-title">ПРАКТИКА НМТ №6 (повний варіант НМТ + розбір)</div>
+                        </div>
+                        <div class="lesson-meta"><span class="meta-tag">📅 28 травня (п'ятниця)</span><span class="meta-tag">🕡 18:30</span></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Сайдбар із активною вкладкою «Розклад» -->
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-top">
+                <div class="sidebar-logo">
+                    ДЕНИС | ІСТОРІЯ З НУЛЯ | НМТ <span>Твій шлях до високого бала</span>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li class="nav-item">
+                        <a href="dashboard.html">🏠 Головна</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="lesson.html">📚 Заняття</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="extras.html">📂 Додаткові</a>
+                    </li>
+                    <li class="nav-item active">
+                        <a href="schedule.html">📅 Розклад</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="tests.html">✍️ Пробні НМТ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="dashboard.html">📊 Статистика</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="payment.html">💳 Оплата</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="profile.html">⚙️ Профіль</a>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-bottom">
+                <ul class="nav-menu">
+                    <li class="nav-item logout">
+                        <a href="index.html">🚪 Вихід</a>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+</body>
+</html>

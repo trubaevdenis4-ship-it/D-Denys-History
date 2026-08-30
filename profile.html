@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профіль | ДЕНИС | ІСТОРІЯ З НУЛЯ | НМТ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0f19;
+            --sidebar-bg: #131c2e;
+            --card-bg: #172136;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --accent: #6366f1;
+            --accent-gradient: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+            --border: #223049;
+            --danger: #f43f5e;
+            --danger-bg: rgba(244, 63, 94, 0.1);
+            --success: #10b981;
+            --success-bg: rgba(16, 185, 129, 0.1);
+            --accent-gold: #fbbf24;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .dashboard-container {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            flex-direction: row-reverse;
+        }
+
+        .dashboard-content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: var(--accent-gold);
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .profile-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 20px;
+        }
+
+        .avatar {
+            width: 70px;
+            height: 70px;
+            background: var(--accent-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .profile-info h3 {
+            font-size: 1.3rem;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .profile-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 650px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+
+        @media (max-width: 650px) {
+            .form-group.full-width {
+                grid-column: span 1;
+            }
+        }
+
+        .form-group label {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            padding: 12px 16px;
+            border-radius: 10px;
+            color: var(--text-main);
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group select option {
+            background-color: var(--card-bg);
+            color: var(--text-main);
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--accent);
+        }
+
+        .birth-date-group {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1fr;
+            gap: 10px;
+        }
+
+        .save-btn {
+            background: var(--accent-gradient);
+            color: white;
+            font-weight: bold;
+            font-size: 0.95rem;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+            transition: all 0.2s;
+            margin-top: 10px;
+        }
+
+        .save-btn:hover:not(:disabled) {
+            opacity: 0.9;
+        }
+
+        .save-btn:disabled {
+            background: var(--border);
+            color: var(--text-muted);
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: var(--success-bg);
+            color: var(--success);
+            padding: 4px 10px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .dashboard-sidebar {
+            width: 320px;
+            background-color: var(--sidebar-bg);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100vh;
+            padding: 25px 20px;
+            box-shadow: 5px 0 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .sidebar-top {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            overflow-y: auto;
+            min-height: 0;
+            padding-right: 4px;
+        }
+
+        .sidebar-logo {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 25px;
+            padding-left: 12px;
+            letter-spacing: -0.3px;
+            line-height: 1.4;
+            flex-shrink: 0;
+        }
+
+        .sidebar-logo span {
+            color: var(--accent);
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .nav-item a {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            border-radius: 12px;
+            transition: all 0.25s ease;
+        }
+
+        .nav-item a:hover {
+            background-color: rgba(99, 102, 241, 0.1);
+            color: var(--text-main);
+        }
+
+        .nav-item.active a {
+            background: var(--accent-gradient);
+            color: var(--text-main);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        .sidebar-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 15px;
+            margin-top: 15px;
+            flex-shrink: 0;
+        }
+
+        .nav-item.logout a {
+            color: var(--danger);
+        }
+
+        .nav-item.logout a:hover {
+            background-color: var(--danger-bg);
+            color: var(--danger);
+        }
+
+        @media (max-width: 900px) {
+            body {
+                height: auto;
+                overflow: auto;
+            }
+            .dashboard-container {
+                flex-direction: column;
+            }
+            .dashboard-sidebar {
+                width: 100%;
+                height: auto;
+                padding: 20px;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+            .dashboard-content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <main class="dashboard-content">
+            <header>
+                <h1>⚙️ Мій профіль</h1>
+                <p>Введіть свої достовірні дані для платформи</p>
+            </header>
+
+            <div class="profile-card">
+                <div class="profile-header">
+                    <div class="avatar" id="avatarLetter">👤</div>
+                    <div class="profile-info">
+                        <h3 id="displayTitleName">Повне ПІБ учня</h3>
+                        <p>Статус: <span class="status-badge">Безкоштовний доступ 😎</span></p>
+                    </div>
+                </div>
+
+                <form id="profileForm" onsubmit="saveProfile(event)">
+                    <div class="form-grid">
+                        <div class="form-group full-width">
+                            <label for="fullname">Повне ПІБ (Прізвище Ім'я По батькові)</label>
+                            <input type="text" id="fullname" placeholder="Наприклад, Шевченко Тарас Григорович" required oninput="enableSaveButton()">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Повна дата народження</label>
+                            <div class="birth-date-group">
+                                <select id="birthDay" required onchange="enableSaveButton()">
+                                    <option value="" disabled selected>День</option>
+                                    <script>
+                                        for(let d = 1; d <= 31; d++) {
+                                            document.write(`<option value="${d}">${d}</option>`);
+                                        }
+                                    </script>
+                                </select>
+                                <select id="birthMonth" required onchange="enableSaveButton()">
+                                    <option value="" disabled selected>Місяць</option>
+                                    <option value="1">Січень</option>
+                                    <option value="2">Лютий</option>
+                                    <option value="3">Березень</option>
+                                    <option value="4">Квітень</option>
+                                    <option value="5">Травень</option>
+                                    <option value="6">Червень</option>
+                                    <option value="7">Липень</option>
+                                    <option value="8">Серпень</option>
+                                    <option value="9">Вересень</option>
+                                    <option value="10">Жовтень</option>
+                                    <option value="11">Листопад</option>
+                                    <option value="12">Грудень</option>
+                                </select>
+                                <select id="birthYear" required onchange="enableSaveButton()">
+                                    <option value="" disabled selected>Рік</option>
+                                    <script>
+                                        for(let y = 2012; y >= 2000; y--) {
+                                            document.write(`<option value="${y}">${y}</option>`);
+                                        }
+                                    </script>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="telegram">Нік у Telegram</label>
+                            <input type="text" id="telegram" placeholder="@username" pattern="^@.+$" title="Нік повинен починатися з символу @" required oninput="enableSaveButton()">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="instagram">Нік в Instagram</label>
+                            <input type="text" id="instagram" placeholder="@username" pattern="^@.+$" title="Нік повинен починатися з символу @" required oninput="enableSaveButton()">
+                        </div>
+                    </div>
+                    
+                    <button type="submit" id="saveBtn" class="save-btn">Зберегти зміни</button>
+                </form>
+            </div>
+        </main>
+
+        <aside class="dashboard-sidebar">
+            <div class="sidebar-top">
+                <div class="sidebar-logo">
+                    ДЕНИС | ІСТОРІЯ З НУЛЯ | НМТ <span>Твій шлях до 200 балів</span>
+                </div>
+                
+                <ul class="nav-menu">
+                    <li class="nav-item"><a href="dashboard.html">🏠 Головна</a></li>
+                    <li class="nav-item"><a href="lesson.html">📚 Заняття</a></li>
+                    <li class="nav-item"><a href="extras.html">📂 Додаткові</a></li>
+                    <li class="nav-item"><a href="schedule.html">📅 Розклад</a></li>
+                    <li class="nav-item"><a href="tests.html">✍️ Пробні НМТ</a></li>
+                    <li class="nav-item"><a href="statistics.html">📊 Статистика</a></li>
+                    <li class="nav-item"><a href="payment.html">💳 Оплата</a></li>
+                    <li class="nav-item active"><a href="profile.html">⚙️ Профіль</a></li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-bottom">
+                <ul class="nav-menu">
+                    <li class="nav-item logout">
+                        <a href="index.html" onclick="handleLogout(event)">🚪 Вихід</a>
+                    </li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        // Завантаження даних при відкритті сторінки
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedData = JSON.parse(localStorage.getItem('student_profile'));
+            if (savedData) {
+                document.getElementById('fullname').value = savedData.fullname || '';
+                document.getElementById('birthDay').value = savedData.birthDay || '';
+                document.getElementById('birthMonth').value = savedData.birthMonth || '';
+                document.getElementById('birthYear').value = savedData.birthYear || '';
+                document.getElementById('telegram').value = savedData.telegram || '';
+                document.getElementById('instagram').value = savedData.instagram || '';
+                
+                if (savedData.fullname) {
+                    document.getElementById('displayTitleName').textContent = savedData.fullname;
+                    document.getElementById('avatarLetter').textContent = savedData.fullname.charAt(0).toUpperCase();
+                }
+            }
+            
+            const btn = document.getElementById('saveBtn');
+            if (savedData && savedData.fullname) {
+                btn.disabled = true;
+                btn.textContent = 'Збережено ✅';
+            }
+        });
+
+        // Активує кнопку назад, коли учень вносить правки
+        function enableSaveButton() {
+            const btn = document.getElementById('saveBtn');
+            btn.disabled = false;
+            btn.textContent = 'Зберегти зміни';
+        }
+
+        // Збереження даних у localStorage та блокування кнопки
+        function saveProfile(event) {
+            event.preventDefault();
+            
+            const profileData = {
+                fullname: document.getElementById('fullname').value,
+                birthDay: document.getElementById('birthDay').value,
+                birthMonth: document.getElementById('birthMonth').value,
+                birthYear: document.getElementById('birthYear').value,
+                telegram: document.getElementById('telegram').value,
+                instagram: document.getElementById('instagram').value
+            };
+
+            localStorage.setItem('student_profile', JSON.stringify(profileData));
+            
+            document.getElementById('displayTitleName').textContent = profileData.fullname;
+            document.getElementById('avatarLetter').textContent = profileData.fullname.charAt(0).toUpperCase();
+
+            const btn = document.getElementById('saveBtn');
+            btn.disabled = true;
+            btn.textContent = 'Збережено ✅';
+        }
+
+        // Функція виходу (повернення на головну)
+        function handleLogout(event) {
+            event.preventDefault();
+            if (confirm('Ви дійсно хочете вийти?')) {
+                window.location.href = 'dashboard.html';
+            }
+        }
+    </script>
+</body>
+</html>
