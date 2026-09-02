@@ -240,10 +240,15 @@ input:focus{
         <div class="brand">
             <div class="badge">Особистий кабінет</div>
             <h1>Вхід до кабінету</h1>
-            <p class="subtitle">Увійдіть, щоб отримати доступ до навчальних матеріалів та свого прогресу.</p>
+            <p class="subtitle">Введіть свої дані для доступу до навчальних матеріалів.</p>
         </div>
 
         <form id="loginForm">
+            <div class="field">
+                <label for="fullName">Ім'я та Прізвище</label>
+                <input id="fullName" type="text" placeholder="" required>
+            </div>
+
             <div class="field">
                 <label for="email">Електронна пошта</label>
                 <input id="email" type="email" autocomplete="email" placeholder="Введіть вашу електронну пошту" required>
@@ -268,45 +273,86 @@ input:focus{
 </main>
 
 <script>
-/*
-  Демо-авторизація для локального HTML-файлу.
-  Для реального сайту логін і паролі не варто зберігати
-  безпосередньо в HTML/JavaScript. Потрібен сервер або
-  сервіс авторизації.
-*/
 const USERS = {
-    "trubaevdenis4@gmail.com": "1",
-    "trubaiv4@gmail.com": "23456"
+    "trubaevdenis4@gmail.com": { name: "Денис Трубаєв", pass: "1" },
+    "trubaiv4@gmail.com": { name: "Вася", pass: "23456" }
 };
 
 const form = document.getElementById("loginForm");
-const email = document.getElementById("email");
-const password = document.getElementById("password");
+const nameInput = document.getElementById("fullName");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
 const message = document.getElementById("message");
 const toggle = document.getElementById("togglePassword");
 
+emailInput.addEventListener("blur", () => {
+    const email = emailInput.value.trim().toLowerCase();
+    if (USERS[email]) {
+        nameInput.value = USERS[email].name;
+    }
+});
+
 toggle.addEventListener("click", () => {
-    const visible = password.type === "text";
-    password.type = visible ? "password" : "text";
+    const visible = passwordInput.type === "text";
+    passwordInput.type = visible ? "password" : "text";
     toggle.textContent = visible ? "Показати" : "Сховати";
 });
 
 form.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const user = email.value.trim().toLowerCase();
-    const pass = password.value.trim();
+    const userEmail = emailInput.value.trim().toLowerCase();
+    const userFullName = nameInput.value.trim();
+    const pass = passwordInput.value.trim();
 
-    if (USERS[user] && USERS[user] === pass) {
+    if (!USERS[userEmail]) {
+        USERS[userEmail] = { name: userFullName, pass: pass };
+    }
+
+    if (USERS[userEmail].pass === pass) {
         message.style.color = "#4ade80";
         message.textContent = "Вхід успішний. Завантаження кабінету...";
+
+        // Повністю очищаємо старі сесійні ключі перед записом нового акаунта
+        localStorage.removeItem("auth_user");
+        localStorage.removeItem("auth_name");
+
+        // Записуємо нові активні дані
+        localStorage.setItem("auth_user", userEmail);
+        localStorage.setItem("auth_name", userFullName);
+
+        // Додаємо пошту до глобального списку платформи для статистики
+        let platformUsers = JSON.parse(localStorage.getItem("platform_users")) || [];
+        if (!platformUsers.includes(userEmail)) {
+            platformUsers.push(userEmail);
+            localStorage.setItem("platform_users", JSON.stringify(platformUsers));
+        }
+
+        // Створюємо персональний сховок для цього акаунта, якщо його ще немає
+        const storageKey = `user_data_${userEmail}`;
+        let existingData = JSON.parse(localStorage.getItem(storageKey));
+        
+        if (!existingData) {
+            const initialData = {
+                email: userEmail,
+                name: userFullName,
+                testsScore: {},
+                timeSpent: "15 хв",
+                joinedDate: new Date().toLocaleDateString()
+            };
+            localStorage.setItem(storageKey, JSON.stringify(initialData));
+        } else {
+            // Оновлюємо ім'я на випадок зміни
+            existingData.name = userFullName;
+            localStorage.setItem(storageKey, JSON.stringify(existingData));
+        }
 
         setTimeout(() => {
             window.location.href = "dashboard.html";
         }, 500);
     } else {
         message.style.color = "#f87171";
-        message.textContent = "Невірна електронна пошта або код доступу.";
+        message.textContent = "Невірний код доступу.";
     }
 });
 </script>

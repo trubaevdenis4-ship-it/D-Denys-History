@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Тест №1: Базові поняття | ДЕНИС | ІСТОРІЯ З НУЛЯ | НМТ</title>
+    <title>Тест №1: Міні-блок (5 питань) | ДЕНИС | ІСТОРІЯ З НУЛЯ | НМТ</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
@@ -45,12 +45,13 @@
 
         .dashboard-content {
             flex: 1;
-            padding: 50px;
+            padding: 40px 50px;
             overflow-y: auto;
             display: flex;
             flex-direction: column;
             max-width: 1000px;
             margin: 0 auto;
+            position: relative;
         }
 
         .back-link {
@@ -61,7 +62,7 @@
             text-decoration: none;
             font-size: 14px;
             font-weight: 600;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             transition: color 0.2s;
         }
 
@@ -72,36 +73,127 @@
         .section-title {
             font-size: 26px;
             font-weight: 700;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
+            letter-spacing: -0.5px;
         }
 
         .section-subtitle {
             color: var(--text-muted);
             font-size: 15px;
-            margin-bottom: 30px;
+            margin-bottom: 15px;
+        }
+
+        .test-meta-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 12px 20px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .test-timer b {
+            color: var(--text-main);
+        }
+
+        .question-nav-container {
+            display: flex;
+            justify-content: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .question-nav-bar {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 12px 18px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+
+        .q-nav-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background-color: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .q-nav-btn:hover {
+            border-color: var(--accent);
+            color: var(--text-main);
+            background-color: rgba(99, 102, 241, 0.1);
+        }
+
+        .q-nav-btn.active-step {
+            background: var(--accent-gradient);
+            border-color: transparent;
+            color: white;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+        }
+
+        .q-nav-btn.answered {
+            background-color: rgba(99, 102, 241, 0.15);
+            border-color: var(--accent);
+            color: var(--text-main);
+        }
+
+        .q-nav-btn.nav-correct {
+            background-color: var(--success-bg) !important;
+            border-color: var(--success) !important;
+            color: var(--success) !important;
+        }
+
+        .q-nav-btn.nav-incorrect {
+            background-color: var(--danger-bg) !important;
+            border-color: var(--danger) !important;
+            color: var(--danger) !important;
         }
 
         .test-form {
             display: flex;
             flex-direction: column;
-            gap: 20px;
+            gap: 25px;
             padding-bottom: 40px;
         }
 
         .question-card {
+            display: none;
             background-color: var(--card-bg);
             border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 24px 30px;
-            display: flex;
+            border-radius: 20px;
+            padding: 35px;
             flex-direction: column;
-            gap: 16px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
-            transition: border-color 0.3s ease;
+            gap: 22px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .question-card.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .question-title {
-            font-size: 16px;
+            font-size: 19px;
             font-weight: 600;
             color: var(--text-main);
             line-height: 1.5;
@@ -110,7 +202,7 @@
         .options-list {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 12px;
         }
 
         .option-label {
@@ -119,8 +211,8 @@
             gap: 14px;
             background-color: rgba(255, 255, 255, 0.02);
             border: 1px solid var(--border);
-            padding: 14px 18px;
-            border-radius: 12px;
+            padding: 16px 20px;
+            border-radius: 14px;
             cursor: pointer;
             font-size: 15px;
             color: var(--text-main);
@@ -129,28 +221,28 @@
 
         .option-label:hover {
             border-color: var(--accent);
-            background-color: rgba(99, 102, 241, 0.05);
+            background-color: rgba(99, 102, 241, 0.06);
         }
 
         .option-label input {
             accent-color: var(--accent);
-            transform: scale(1.2);
+            transform: scale(1.25);
         }
 
-        /* Стани після перевірки */
         .option-label.correct {
             background-color: var(--success-bg);
             border-color: var(--success);
-            color: var(--success);
+            color: #34d399;
+            font-weight: 500;
         }
 
         .option-label.incorrect {
             background-color: var(--danger-bg);
             border-color: var(--danger);
-            color: var(--danger);
+            color: #fb7185;
+            font-weight: 500;
         }
 
-        /* Кнопка пояснення для кожного питання */
         .explanation-toggle-btn {
             display: none;
             background: none;
@@ -169,75 +261,123 @@
             text-decoration: underline;
         }
 
-        /* Блок пояснення */
         .explanation-box {
             display: none;
-            background-color: rgba(99, 102, 241, 0.05);
+            background-color: rgba(99, 102, 241, 0.06);
             border-left: 3px solid var(--accent);
-            padding: 14px 18px;
-            border-radius: 0 10px 10px 0;
+            padding: 16px 20px;
+            border-radius: 0 12px 12px 0;
             font-size: 14px;
             color: var(--text-muted);
-            line-height: 1.5;
-            margin-top: 5px;
+            line-height: 1.6;
         }
 
-        .submit-btn {
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .nav-step-btn, .submit-btn, .retake-btn {
             background: var(--accent-gradient);
             color: white;
             border: none;
-            padding: 16px 30px;
+            padding: 14px 26px;
             border-radius: 14px;
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 600;
             cursor: pointer;
-            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
-            transition: opacity 0.2s, transform 0.2s;
-            align-self: flex-start;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.35);
+            transition: all 0.2s ease;
         }
 
-        .submit-btn:hover:not(:disabled) {
-            opacity: 0.9;
-            transform: translateY(-1px);
-        }
-
-        /* Стиль для заблокованої кнопки */
-        .submit-btn:disabled {
-            background: var(--border);
-            color: var(--text-muted);
-            cursor: not-allowed;
+        .nav-step-btn-secondary {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text-main);
             box-shadow: none;
-            transform: none;
         }
 
-        .result-box {
+        .retake-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            box-shadow: none;
             display: none;
+        }
+
+        .nav-step-btn:hover, .submit-btn:hover, .retake-btn:hover, .nav-step-btn-secondary:hover {
+            opacity: 0.92;
+            transform: translateY(-2px);
+        }
+
+        /* Модальне вікно */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(7, 10, 18, 0.85);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-card {
+            position: relative;
             background-color: var(--card-bg);
             border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 30px;
-            margin-top: 10px;
+            border-radius: 24px;
+            padding: 45px 35px;
+            width: 90%;
+            max-width: 460px;
             text-align: center;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
-            animation: fadeIn 0.4s ease;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
         }
 
-        .result-box h3 {
-            font-size: 22px;
-            margin-bottom: 8px;
-        }
-
-        .result-box p {
+        .modal-close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
             color: var(--text-muted);
-            font-size: 15px;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+        .modal-close-btn:hover {
+            background-color: var(--danger-bg);
+            color: var(--danger);
+            border-color: var(--danger);
         }
 
-        /* Сайдбар */
+        .modal-card h3 {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .modal-card p {
+            color: var(--text-muted);
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
         .dashboard-sidebar {
             width: 320px;
             background-color: var(--sidebar-bg);
@@ -257,14 +397,6 @@
             overflow-y: auto;
             min-height: 0;
             padding-right: 4px;
-        }
-
-        .sidebar-top::-webkit-scrollbar {
-            width: 4px;
-        }
-        .sidebar-top::-webkit-scrollbar-thumb {
-            background: var(--border);
-            border-radius: 4px;
         }
 
         .sidebar-logo {
@@ -348,9 +480,6 @@
                 border-right: none;
                 border-bottom: 1px solid var(--border);
             }
-            .sidebar-top {
-                overflow-y: visible;
-            }
             .dashboard-content {
                 padding: 20px;
             }
@@ -359,99 +488,130 @@
 </head>
 <body>
     <div class="dashboard-container">
-        <!-- Головна область вмісту тесту -->
         <main class="dashboard-content">
-            <a href="lesson.html" class="back-link">← Назад до занять</a>
+            <a href="lesson-01.html" class="back-link">← Назад до занять</a>
             
-            <h1 class="section-title">Тест №1</h1>
-            <p class="section-subtitle">Перевірка знань до теми: Вступ до історії України</p>
+            <h1 class="section-title">Тест №1: Перевірка знань</h1>
+            <p class="section-subtitle">Обирайте відповіді та перегортайте питання самостійно</p>
+
+            <div class="test-meta-info">
+                <span>⚡ Тестовий блок з історії України</span>
+                <div class="test-timer">⏱ Витрачений час: <b id="timerValue">00:00</b></div>
+            </div>
+
+            <div class="question-nav-container">
+                <div class="question-nav-bar" id="questionNavBar"></div>
+            </div>
 
             <form class="test-form" id="testForm">
                 <!-- Питання 1 -->
-                <div class="question-card" data-question="1">
+                <div class="question-card active" id="q-card-1" data-question="1">
                     <div class="question-title">1. Що є основним предметом вивчення історії як науки?</div>
                     <div class="options-list">
-                        <label class="option-label"><input type="radio" name="q1" value="A"> А) Закони розвитку природи та всесвіту</label>
-                        <label class="option-label"><input type="radio" name="q1" value="B"> Б) Закономірності розвитку людського суспільства в минулому</label>
-                        <label class="option-label"><input type="radio" name="q1" value="C"> В) Походження біологічних видів та людини</label>
-                        <label class="option-label"><input type="radio" name="q1" value="D"> Г) Географічний розподіл цивілізацій</label>
+                        <label class="option-label"><input type="radio" name="q1" value="A" onchange="handleAnswer(1)"> А) Закони розвитку природи та всесвіту</label>
+                        <label class="option-label"><input type="radio" name="q1" value="B" onchange="handleAnswer(1)"> Б) Закономірності розвитку людського суспільства в минулому</label>
+                        <label class="option-label"><input type="radio" name="q1" value="C" onchange="handleAnswer(1)"> В) Походження біологічних видів та людини</label>
+                        <label class="option-label"><input type="radio" name="q1" value="D" onchange="handleAnswer(1)"> Г) Географічний розподіл цивілізацій</label>
                     </div>
-                    <button type="button" class="explanation-toggle-btn" onclick="toggleExplanation(1)">📖 Читати пояснення</button>
-                    <div class="explanation-box" id="expl-1">
-                        <b>Пояснення:</b> Історія вивчає минуле людства, процеси розвитку суспільства, еволюцію держав, культур і цивілізацій у часовій послідовності.
+                    <button type="button" class="explanation-toggle-btn" id="expl-btn-1" onclick="toggleExplanation(1)">📖 Читати пояснення</button>
+                    <div class="explanation-box" id="expl-1"><b>Пояснення:</b> Історія вивчає минуле людства, процеси розвитку суспільства, еволюцію держав, культур і цивілізацій у часовій послідовності.</div>
+                    
+                    <div class="action-buttons">
+                        <button type="button" class="nav-step-btn" onclick="changeQuestion(2)">Наступне →</button>
                     </div>
                 </div>
 
                 <!-- Питання 2 -->
-                <div class="question-card" data-question="2">
+                <div class="question-card" id="q-card-2" data-question="2">
                     <div class="question-title">2. Яка з історичних дисциплін вивчає герби, емблеми та державну символіку?</div>
                     <div class="options-list">
-                        <label class="option-label"><input type="radio" name="q2" value="A"> А) Нумізматика</label>
-                        <label class="option-label"><input type="radio" name="q2" value="B"> Б) Сфрагістика</label>
-                        <label class="option-label"><input type="radio" name="q2" value="C"> В) Геральдика</label>
-                        <label class="option-label"><input type="radio" name="q2" value="D"> Г) Археологія</label>
+                        <label class="option-label"><input type="radio" name="q2" value="A" onchange="handleAnswer(2)"> А) Нумізматика</label>
+                        <label class="option-label"><input type="radio" name="q2" value="B" onchange="handleAnswer(2)"> Б) Сфрагістика</label>
+                        <label class="option-label"><input type="radio" name="q2" value="C" onchange="handleAnswer(2)"> В) Геральдика</label>
+                        <label class="option-label"><input type="radio" name="q2" value="D" onchange="handleAnswer(2)"> Г) Археологія</label>
                     </div>
-                    <button type="button" class="explanation-toggle-btn" onclick="toggleExplanation(2)">📖 Читати пояснення</button>
-                    <div class="explanation-box" id="expl-2">
-                        <b>Пояснення:</b> Геральдика — це спеціальна історична дисципліна, що займається вивченням гербів, а також історії їх походження і використання.
+                    <button type="button" class="explanation-toggle-btn" id="expl-btn-2" onclick="toggleExplanation(2)">📖 Читати пояснення</button>
+                    <div class="explanation-box" id="expl-2"><b>Пояснення:</b> Геральдика — спеціальна історична дисципліна, що займається вивченням гербів, історії їх походження і використання.</div>
+                    
+                    <div class="action-buttons">
+                        <button type="button" class="nav-step-btn nav-step-btn-secondary" onclick="changeQuestion(1)">← Назад</button>
+                        <button type="button" class="nav-step-btn" onclick="changeQuestion(3)">Наступне →</button>
                     </div>
                 </div>
 
                 <!-- Питання 3 -->
-                <div class="question-card" data-question="3">
-                    <div class="question-title">3. Як називається наука, що вивчає монети, медалі та жетони?</div>
+                <div class="question-card" id="q-card-3" data-question="3">
+                    <div class="question-title">3. Представники якої археологічної культури жили на території України в епоху міді-каменю (енеоліту) та будували величезні протоміста?</div>
                     <div class="options-list">
-                        <label class="option-label"><input type="radio" name="q3" value="A"> А) Нумізматика</label>
-                        <label class="option-label"><input type="radio" name="q3" value="B"> Б) Епіграфіка</label>
-                        <label class="option-label"><input type="radio" name="q3" value="C"> В) Генеалогія</label>
-                        <label class="option-label"><input type="radio" name="q3" value="D"> Г) Топоніміка</label>
+                        <label class="option-label"><input type="radio" name="q3" value="A" onchange="handleAnswer(3)"> А) Трипільської</label>
+                        <label class="option-label"><input type="radio" name="q3" value="B" onchange="handleAnswer(3)"> Б) Зарубинецької</label>
+                        <label class="option-label"><input type="radio" name="q3" value="C" onchange="handleAnswer(3)"> В) Черняхівської</label>
+                        <label class="option-label"><input type="radio" name="q3" value="D" onchange="handleAnswer(3)"> Г) Корчак</label>
                     </div>
-                    <button type="button" class="explanation-toggle-btn" onclick="toggleExplanation(3)">📖 Читати пояснення</button>
-                    <div class="explanation-box" id="expl-3">
-                        <b>Пояснення:</b> Нумізматика досліджує історію монетного виробництва і грошового обігу за допомогою монет, медалей та інших платіжних засобів.
+                    <button type="button" class="explanation-toggle-btn" id="expl-btn-3" onclick="toggleExplanation(3)">📖 Читати пояснення</button>
+                    <div class="explanation-box" id="expl-3"><b>Пояснення:</b> Трипільська культура славиться своєю керамікою та великими поселеннями-протомістами (Майданецьке, Тальянки).</div>
+                    
+                    <div class="action-buttons">
+                        <button type="button" class="nav-step-btn nav-step-btn-secondary" onclick="changeQuestion(2)">← Назад</button>
+                        <button type="button" class="nav-step-btn" onclick="changeQuestion(4)">Наступне →</button>
                     </div>
                 </div>
 
                 <!-- Питання 4 -->
-                <div class="question-card" data-question="4">
-                    <div class="question-title">4. Що охоплює поняття «історичне джерело»?</div>
+                <div class="question-card" id="q-card-4" data-question="4">
+                    <div class="question-title">4. Під яким роком у літописах вперше згадується назва «Україна»?</div>
                     <div class="options-list">
-                        <label class="option-label"><input type="radio" name="q4" value="A"> А) Виключно письмові літописи та хроніки</label>
-                        <label class="option-label"><input type="radio" name="q4" value="B"> Б) Будь-які залишки минулого, що відображають діяльність людини</label>
-                        <label class="option-label"><input type="radio" name="q4" value="C"> В) Лише матеріальні знахідки з археологічних розкопок</label>
-                        <label class="option-label"><input type="radio" name="q4" value="D"> Г) Наукові праці сучасних істориків</label>
+                        <label class="option-label"><input type="radio" name="q4" value="A" onchange="handleAnswer(4)"> А) 988 р.</label>
+                        <label class="option-label"><input type="radio" name="q4" value="B" onchange="handleAnswer(4)"> Б) 1097 р.</label>
+                        <label class="option-label"><input type="radio" name="q4" value="C" onchange="handleAnswer(4)"> В) 1187 р.</label>
+                        <label class="option-label"><input type="radio" name="q4" value="D" onchange="handleAnswer(4)"> Г) 1240 р.</label>
                     </div>
-                    <button type="button" class="explanation-toggle-btn" onclick="toggleExplanation(4)">📖 Читати пояснення</button>
-                    <div class="explanation-box" id="expl-4">
-                        <b>Пояснення:</b> Історичні джерела поділяються на речові, письмові, етнографічні, усні тощо. Це широкий спектр носіїв інформації про минуле людства.
+                    <button type="button" class="explanation-toggle-btn" id="expl-btn-4" onclick="toggleExplanation(4)">📖 Читати пояснення</button>
+                    <div class="explanation-box" id="expl-4"><b>Пояснення:</b> У Київському літописі під 1187 роком у зв'язку зі смертю переяславського князя Володимира Глебовича згадується: «...і плакася по нем вси україни».</div>
+                    
+                    <div class="action-buttons">
+                        <button type="button" class="nav-step-btn nav-step-btn-secondary" onclick="changeQuestion(3)">← Назад</button>
+                        <button type="button" class="nav-step-btn" onclick="changeQuestion(5)">Наступне →</button>
                     </div>
                 </div>
 
                 <!-- Питання 5 -->
-                <div class="question-card" data-question="5">
-                    <div class="question-title">5. Яке століття відповідає 1240 року (падіння Києва)?</div>
+                <div class="question-card" id="q-card-5" data-question="5">
+                    <div class="question-title">5. Хто здійснив офіційне хрещення Київської Русі?</div>
                     <div class="options-list">
-                        <label class="option-label"><input type="radio" name="q5" value="A"> А) XI століття</label>
-                        <label class="option-label"><input type="radio" name="q5" value="B"> Б) XII століття</label>
-                        <label class="option-label"><input type="radio" name="q5" value="C"> В) XIII століття</label>
-                        <label class="option-label"><input type="radio" name="q5" value="D"> Г) XIV століття</label>
+                        <label class="option-label"><input type="radio" name="q5" value="A" onchange="handleAnswer(5)"> А) Княгиня Ольга</label>
+                        <label class="option-label"><input type="radio" name="q5" value="B" onchange="handleAnswer(5)"> Б) Князь Святослав Хоробрий</label>
+                        <label class="option-label"><input type="radio" name="q5" value="C" onchange="handleAnswer(5)"> В) Князь Володимир Великий</label>
+                        <label class="option-label"><input type="radio" name="q5" value="D" onchange="handleAnswer(5)"> Г) Князь Ярослав Мудрий</label>
                     </div>
-                    <button type="button" class="explanation-toggle-btn" onclick="toggleExplanation(5)">📖 Читати пояснення</button>
-                    <div class="explanation-box" id="expl-5">
-                        <b>Пояснення:</b> Роки з 1201 по 1300 включно відносяться до XIII століття (оскільки перші дві цифри 12 + 1 = 13 століття).
+                    <button type="button" class="explanation-toggle-btn" id="expl-btn-5" onclick="toggleExplanation(5)">📖 Читати пояснення</button>
+                    <div class="explanation-box" id="expl-5"><b>Пояснення:</b> Князь Володимир Великий у 988 році запровадив християнство як державну релігію Київської Русі.</div>
+                    
+                    <div class="action-buttons">
+                        <button type="button" class="nav-step-btn nav-step-btn-secondary" onclick="changeQuestion(4)">← Назад</button>
+                        <button type="button" class="submit-btn" id="submitBtn" onclick="checkTest()">💾 Зберегти результат</button>
                     </div>
                 </div>
 
-                <button type="button" class="submit-btn" id="submitBtn" onclick="checkTest()">Завершити тест</button>
+                <div class="action-buttons" style="margin-top: 0;">
+                    <button type="button" class="retake-btn" id="retakeBtn" onclick="retakeTest()">🔄 Перепройти тест</button>
+                </div>
             </form>
-
-            <div class="result-box" id="resultBox">
-                <h3 id="resultTitle">Результат</h3>
-                <p id="resultText">Ви відповіли правильно на 0 з 5 питань.</p>
-            </div>
         </main>
 
-        <!-- Бічна панель навігації (Sidebar) із підсвіченою вкладкою «Заняття» -->
+        <!-- Модальне вікно результатів із перенаправленням на lesson-01.html по хрестику -->
+        <div class="modal-overlay" id="resultModal">
+            <div class="modal-card">
+                <button type="button" class="modal-close-btn" onclick="closeModalAndRedirect()">✕</button>
+                <h3 id="resultTitle">Результат тесту</h3>
+                <p id="resultText"></p>
+                <div style="display: flex; gap: 12px; margin-top: 5px;">
+                    <button type="button" class="nav-step-btn nav-step-btn-secondary" style="flex: 1;" onclick="closeModal()">Переглянути</button>
+                    <button type="button" class="nav-step-btn" style="flex: 1;" onclick="retakeTest()">🔄 Знову</button>
+                </div>
+            </div>
+        </div>
+
         <aside class="dashboard-sidebar">
             <div class="sidebar-top">
                 <div class="sidebar-logo">
@@ -459,38 +619,23 @@
                 </div>
                 
                 <ul class="nav-menu">
-                    <li class="nav-item">
-                        <a href="dashboard.html">🏠 Головна</a>
-                    </li>
-                    <li class="nav-item active">
-                        <a href="lesson.html">📚 Заняття</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="extras.html">📂 Додаткові</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="schedule.html">📅 Розклад</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="tests.html">✍️ Пробні НМТ</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="dashboard.html">📊 Статистика</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="payment.html">💳 Оплата</a>
-                    </li>
-                    <li class="nav-item">
-                        <a href="profile.html">⚙️ Профіль</a>
-                    </li>
+                    <!-- Живий годинник у меню -->
+                    <li class="nav-item" style="padding: 12px 16px; color: var(--text-main); font-size: 14px; font-weight: 600; background: rgba(255,255,255,0.03); border-radius: 12px; margin-bottom: 8px;" id="liveClock">🕒 --:--:--</li>
+                    
+                    <li class="nav-item"><a href="dashboard.html">🏠 Головна</a></li>
+                    <li class="nav-item active"><a href="lesson-01.html">📚 Заняття</a></li>
+                    <li class="nav-item"><a href="extras.html">📂 Додаткові</a></li>
+                    <li class="nav-item"><a href="schedule.html">📅 Розклад</a></li>
+                    <li class="nav-item"><a href="tests.html">✍️ Пробні НМТ</a></li>
+                    <li class="nav-item"><a href="statistics.html">📊 Статистика</a></li>
+                    <li class="nav-item"><a href="payment.html">💳 Оплата</a></li>
+                    <li class="nav-item"><a href="profile.html">⚙️ Профіль</a></li>
                 </ul>
             </div>
             
             <div class="sidebar-bottom">
                 <ul class="nav-menu">
-                    <li class="nav-item logout">
-                        <a href="index.html">🚪 Вихід</a>
-                    </li>
+                    <li class="nav-item logout"><a href="index.html">🚪 Вихід</a></li>
                 </ul>
             </div>
         </aside>
@@ -498,93 +643,278 @@
 
     <script>
         const correctAnswers = {
-            q1: 'B',
-            q2: 'C',
-            q3: 'A',
-            q4: 'B',
-            q5: 'C'
+            q1: 'B', q2: 'C', q3: 'A', q4: 'C', q5: 'C'
         };
 
+        let testSeconds = 0;
+        let timerInterval = null;
+
+        // Функція живого годинника з точністю до секунд (у сайдбарі)
+        function updateClock() {
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            
+            const clockElement = document.getElementById('liveClock');
+            if (clockElement) {
+                clockElement.innerHTML = `🕒 ${hours}:${minutes}:${seconds}`;
+            }
+        }
+
+        // Таймер проходження тесту
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                testSeconds++;
+                const mins = String(Math.floor(testSeconds / 60)).padStart(2, '0');
+                const secs = String(testSeconds % 60).padStart(2, '0');
+                const timerEl = document.getElementById('timerValue');
+                if (timerEl) {
+                    timerEl.innerText = `${mins}:${secs}`;
+                }
+            }, 1000);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Запускаємо реальний годинник у сайдбарі
+            setInterval(updateClock, 1000);
+            updateClock();
+
+            // Запускаємо секундомір тесту
+            startTimer();
+
+            const navBar = document.getElementById('questionNavBar');
+            for (let i = 1; i <= 5; i++) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `q-nav-btn ${i === 1 ? 'active-step' : ''}`;
+                btn.innerText = i;
+                btn.id = `nav-btn-${i}`;
+                btn.onclick = () => changeQuestion(i);
+                navBar.appendChild(btn);
+            }
+
+            const savedState = localStorage.getItem('test_1_state');
+            if (savedState) {
+                restoreTestState(JSON.parse(savedState));
+            }
+        });
+
+        function changeQuestion(qNum) {
+            document.querySelectorAll('.question-card').forEach(card => card.classList.remove('active'));
+            document.querySelectorAll('.q-nav-btn').forEach(btn => {
+                if(!btn.classList.contains('answered') && !btn.classList.contains('nav-correct') && !btn.classList.contains('nav-incorrect')) {
+                    btn.classList.remove('active-step');
+                }
+            });
+
+            const targetCard = document.getElementById(`q-card-${qNum}`);
+            const targetNav = document.getElementById(`nav-btn-${qNum}`);
+
+            if (targetCard) targetCard.classList.add('active');
+            if (targetNav) {
+                targetNav.classList.add('active-step');
+            }
+        }
+
+        function handleAnswer(qNum) {
+            const navBtn = document.getElementById(`nav-btn-${qNum}`);
+            if (navBtn) {
+                navBtn.classList.add('answered');
+            }
+
+            const explBtn = document.getElementById(`expl-btn-${qNum}`);
+            if (explBtn) explBtn.style.display = 'inline-block';
+        }
+
         function checkTest() {
+            // Зупиняємо таймер проходження при здачі
+            clearInterval(timerInterval);
+
             let score = 0;
             let total = Object.keys(correctAnswers).length;
+            let userAnswers = {};
 
             for (let key in correctAnswers) {
                 const qNum = key.replace('q', '');
                 const card = document.querySelector(`.question-card[data-question="${qNum}"]`);
                 const labels = card.querySelectorAll('.option-label');
-                const explBtn = card.querySelector('.explanation-toggle-btn');
+                const explBtn = document.getElementById(`expl-btn-${qNum}`);
                 const inputs = card.querySelectorAll('input[type="radio"]');
+                const navBtn = document.getElementById(`nav-btn-${qNum}`);
                 
-                // Блокуємо інпути (радіокнопки), щоб учень не міг змінити відповідь після завершення
                 inputs.forEach(input => input.disabled = true);
-
-                // Очищаємо попередні стани стилів перед перевіркою
                 card.style.borderColor = 'var(--border)';
-                labels.forEach(l => {
-                    l.classList.remove('correct', 'incorrect');
-                });
+                labels.forEach(l => l.classList.remove('correct', 'incorrect'));
+                if (navBtn) {
+                    navBtn.classList.remove('answered', 'active-step');
+                }
 
                 const selected = card.querySelector(`input[name="${key}"]:checked`);
-                
                 if (selected) {
+                    userAnswers[key] = selected.value;
                     const selectedLabel = selected.parentElement;
                     if (selected.value === correctAnswers[key]) {
                         score++;
                         selectedLabel.classList.add('correct');
                         card.style.borderColor = 'var(--success)';
+                        if (navBtn) navBtn.classList.add('nav-correct');
                     } else {
                         selectedLabel.classList.add('incorrect');
                         card.style.borderColor = 'var(--danger)';
+                        if (navBtn) navBtn.classList.add('nav-incorrect');
                         
                         const correctInput = card.querySelector(`input[value="${correctAnswers[key]}"]`);
-                        if (correctInput) {
-                            correctInput.parentElement.classList.add('correct');
+                        if (correctInput) correctInput.parentElement.classList.add('correct');
+                    }
+                } else {
+                    userAnswers[key] = null;
+                    card.style.borderColor = 'var(--danger)';
+                    if (navBtn) navBtn.classList.add('nav-incorrect');
+                    const correctInput = card.querySelector(`input[value="${correctAnswers[key]}"]`);
+                    if (correctInput) correctInput.parentElement.classList.add('correct');
+                }
+
+                if (explBtn) explBtn.style.display = 'inline-block';
+            }
+
+            let finalScoreScaled = Math.round((score / total) * 200);
+
+            const resultData = {
+                score: score,
+                total: total,
+                scaled: finalScoreScaled,
+                timeSpent: testSeconds,
+                userAnswers: userAnswers,
+                completed: true
+            };
+            localStorage.setItem('test_1_state', JSON.stringify(resultData));
+
+            // Збереження результатів і часу у профіль учня для статистики
+            const currentEmail = localStorage.getItem("auth_user");
+            if (currentEmail) {
+                let userKey = `user_data_${currentEmail}`;
+                let uData = JSON.parse(localStorage.getItem(userKey)) || { testsScore: {}, testsTime: {} };
+                
+                if (!uData.testsScore) uData.testsScore = {};
+                if (!uData.testsTime) uData.testsTime = {};
+                
+                uData.testsScore["test_1"] = finalScoreScaled;
+                uData.testsTime["test_1"] = testSeconds;
+                localStorage.setItem(userKey, JSON.stringify(uData));
+            }
+
+            document.getElementById('submitBtn').style.display = 'none';
+            document.getElementById('retakeBtn').style.display = 'inline-block';
+
+            showResultModal(score, total, finalScoreScaled, testSeconds);
+        }
+
+        function restoreTestState(data) {
+            clearInterval(timerInterval);
+            if (data.timeSpent) {
+                testSeconds = data.timeSpent;
+                const mins = String(Math.floor(testSeconds / 60)).padStart(2, '0');
+                const secs = String(testSeconds % 60).padStart(2, '0');
+                const timerEl = document.getElementById('timerValue');
+                if (timerEl) timerEl.innerText = `${mins}:${secs}`;
+            }
+
+            for (let key in data.userAnswers) {
+                const qNum = key.replace('q', '');
+                const card = document.querySelector(`.question-card[data-question="${qNum}"]`);
+                const explBtn = document.getElementById(`expl-btn-${qNum}`);
+                const inputs = card.querySelectorAll('input[type="radio"]');
+                const navBtn = document.getElementById(`nav-btn-${qNum}`);
+                
+                inputs.forEach(input => input.disabled = true);
+                if (navBtn) navBtn.classList.remove('active-step');
+
+                const userVal = data.userAnswers[key];
+                if (userVal) {
+                    const input = card.querySelector(`input[value="${userVal}"]`);
+                    if (input) {
+                        input.checked = true;
+                        if (userVal === correctAnswers[key]) {
+                            input.parentElement.classList.add('correct');
+                            card.style.borderColor = 'var(--success)';
+                            if (navBtn) navBtn.classList.add('nav-correct');
+                        } else {
+                            input.parentElement.classList.add('incorrect');
+                            card.style.borderColor = 'var(--danger)';
+                            if (navBtn) navBtn.classList.add('nav-incorrect');
+                            const correctInput = card.querySelector(`input[value="${correctAnswers[key]}"]`);
+                            if (correctInput) correctInput.parentElement.classList.add('correct');
                         }
                     }
                 } else {
                     card.style.borderColor = 'var(--danger)';
-                    // Якщо нічого не обрано, підсвічуємо правильну відповідь
+                    if (navBtn) navBtn.classList.add('nav-incorrect');
                     const correctInput = card.querySelector(`input[value="${correctAnswers[key]}"]`);
-                    if (correctInput) {
-                        correctInput.parentElement.classList.add('correct');
-                    }
+                    if (correctInput) correctInput.parentElement.classList.add('correct');
                 }
-
-                // Показуємо кнопку читання пояснення після завершення тесту
-                explBtn.style.display = 'inline-block';
+                if (explBtn) explBtn.style.display = 'inline-block';
             }
 
-            // Блокуємо головну кнопку «Завершити тест», щоб натиснути можна було лише один раз
-            const submitBtn = document.getElementById('submitBtn');
-            submitBtn.disabled = true;
-            submitBtn.innerText = 'Тест завершено';
+            document.getElementById('submitBtn').style.display = 'none';
+            document.getElementById('retakeBtn').style.display = 'inline-block';
+            showResultModal(data.score, data.total, data.scaled, data.timeSpent || 0);
+        }
 
-            const resultBox = document.getElementById('resultBox');
+        function closeModal() {
+            document.getElementById('resultModal').style.display = 'none';
+        }
+
+        function closeModalAndRedirect() {
+            window.location.href = 'lesson-01.html';
+        }
+
+        function retakeTest() {
+            localStorage.removeItem('test_1_state');
+            
+            // Очищаємо бал і час у профілі користувача при перепроходженні
+            const currentEmail = localStorage.getItem("auth_user");
+            if (currentEmail) {
+                let userKey = `user_data_${currentEmail}`;
+                let uData = JSON.parse(localStorage.getItem(userKey));
+                if (uData) {
+                    if (uData.testsScore) delete uData.testsScore["test_1"];
+                    if (uData.testsTime) delete uData.testsTime["test_1"];
+                    localStorage.setItem(userKey, JSON.stringify(uData));
+                }
+            }
+
+            location.reload();
+        }
+
+        function showResultModal(score, total, finalScoreScaled, seconds) {
+            const modal = document.getElementById('resultModal');
             const resultText = document.getElementById('resultText');
             const resultTitle = document.getElementById('resultTitle');
 
-            resultBox.style.display = 'block';
-            resultText.innerText = `Ви відповіли правильно на ${score} з ${total} питань.`;
+            const mins = Math.floor(seconds / 60);
+            const secs = seconds % 60;
+            const timeStr = mins > 0 ? `${mins} хв ${secs} сек` : `${secs} сек`;
+
+            resultText.innerHTML = `Ви правильно відповіли на <b>${score} з ${total}</b> питань.<br>Витрачений час: <b>${timeStr}</b>.<br>Ваш орієнтовний бал за шкалою НМТ: <b>${finalScoreScaled} з 200</b>.`;
             
             if (score === total) {
-                resultTitle.innerText = '🎉 Чудовий результат!';
+                resultTitle.innerText = '🎉 Вітаємо! Максимальний результат!';
                 resultTitle.style.color = 'var(--success)';
             } else if (score >= 3) {
-                resultTitle.innerText = '👍 Непогано, але є помилки';
+                resultTitle.innerText = '👍 Чудовий результат!';
                 resultTitle.style.color = 'var(--accent)';
             } else {
-                resultTitle.innerText = '📚 Потрібно ще раз повторити теорію';
+                resultTitle.innerText = '📚 Варто ще повторити матеріал';
                 resultTitle.style.color = 'var(--danger)';
             }
 
-            resultBox.scrollIntoView({ behavior: 'smooth' });
+            modal.style.display = 'flex';
         }
 
-        // Функція для розгортання/згортання пояснення конкретного питання
         function toggleExplanation(qNum) {
             const explBox = document.getElementById(`expl-${qNum}`);
-            const explBtn = document.querySelector(`.question-card[data-question="${qNum}"] .explanation-toggle-btn`);
+            const explBtn = document.getElementById(`expl-btn-${qNum}`);
             
             if (explBox.style.display === 'block') {
                 explBox.style.display = 'none';

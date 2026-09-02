@@ -64,6 +64,26 @@
             margin-bottom: 30px;
         }
 
+        .welcome-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.12) 0%, rgba(23, 33, 54, 0.9) 100%);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .welcome-card h2 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        .welcome-card p {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
         .quote-wrapper {
             background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(23, 33, 54, 0.8) 100%);
             border: 1px solid var(--border);
@@ -144,39 +164,6 @@
             white-space: nowrap;
         }
 
-        .cards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-
-        .card {
-            background-color: var(--card-bg);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 24px;
-            transition: transform 0.2s ease, border-color 0.2s ease;
-        }
-
-        .card:hover {
-            border-color: var(--accent);
-            transform: translateY(-2px);
-        }
-
-        .card h3 {
-            font-size: 18px;
-            margin-bottom: 10px;
-            color: var(--text-main);
-        }
-
-        .card p {
-            color: var(--text-muted);
-            font-size: 14px;
-            line-height: 1.5;
-        }
-
-        /* Стилі сайдбару з фіксованим низом та скролом списку */
         .dashboard-sidebar {
             width: 320px;
             background-color: var(--sidebar-bg);
@@ -198,7 +185,6 @@
             padding-right: 4px;
         }
 
-        /* Прибираємо смугу прокрутки для естетики, залишаючи функціонал */
         .sidebar-top::-webkit-scrollbar {
             width: 4px;
         }
@@ -298,9 +284,21 @@
     </style>
 </head>
 <body>
+    <script>
+        // Перевірка сесії: якщо користувач не залогінився, перенаправлення на сторінку входу
+        const currentUser = localStorage.getItem("auth_user");
+        if (!currentUser) {
+            window.location.href = "login.html";
+        }
+    </script>
+
     <div class="dashboard-container">
-        <!-- Головна область динамічного контенту -->
         <main class="dashboard-content" id="content-area">
+            <div class="welcome-card">
+                <h2 id="welcomeHeading">Вітаємо у кабінеті!</h2>
+                <p id="welcomeSub">Тут відображається ваш персональний прогрес та результати підготовки до НМТ.</p>
+            </div>
+
             <div class="quote-wrapper">
                 <div class="quote-text" id="quote-text">Завантаження цитати...</div>
                 <div class="quote-author" id="quote-author">— Трубаєв Денис</div>
@@ -308,15 +306,14 @@
 
             <div class="lesson-card">
                 <div class="lesson-info">
-                    <h3>⏰ Заняття 01</h3>
-                    <p>Вступ до історії України</p>
+                    <h3>⏰ Наступне заняття</h3>
+                    <p>Вступ до історії України. Стародавня історія України (ч. 1)</p>
                     <a href="https://meet.google.com/abc-defg-hij" target="_blank" class="meet-btn">🔗 Підключитися до Meet</a>
                 </div>
-                <div class="lesson-time">Вівторок о 18:30</div>
+                <div class="lesson-time">вівторок о 18:30</div>
             </div>
         </main>
 
-        <!-- Бічна панель навігації (Sidebar) із видимою кнопкою «Вихід» унизу -->
         <aside class="dashboard-sidebar">
             <div class="sidebar-top">
                 <div class="sidebar-logo">
@@ -324,46 +321,37 @@
                 </div>
                 
                 <ul class="nav-menu">
-                    <!-- 1. Головна -->
-                    <li class="nav-item active" onclick="switchTab('main', this)">
-                        <a href="dashboard">🏠 Головна</a>
+                    <li class="nav-item active">
+                        <a href="dashboard.html">🏠 Головна</a>
                     </li>
-                    <!-- 2. Заняття -->
-                    <li class="nav-item" onclick="switchTab('lessons', this)">
+                    <li class="nav-item">
                         <a href="lesson.html">📚 Заняття</a>
                     </li>
-                    <!-- 3. Додаткові матеріали -->
-                    <li class="nav-item" onclick="switchTab('extras', this)">
+                    <li class="nav-item">
                         <a href="extras.html">📂 Додаткові</a>
                     </li>
-                    <!-- 4. Розклад -->
-                    <li class="nav-item" onclick="switchTab('schedule', this)">
+                    <li class="nav-item">
                         <a href="schedule.html">📅 Розклад</a>
                     </li>
-                    <!-- 5. Пробні НМТ -->
-                    <li class="nav-item" onclick="switchTab('nmt', this)">
+                    <li class="nav-item">
                         <a href="tests.html">✍️ Пробні НМТ</a>
                     </li>
-                    <!-- 6. Статистика -->
-                    <li class="nav-item" onclick="switchTab('stats', this)">
-                        <a href="#">📊 Статистика</a>
+                    <li class="nav-item">
+                        <a href="statistics.html">📊 Статистика</a>
                     </li>
-                    <!-- 7. Оплата -->
-                    <li class="nav-item" onclick="switchTab('payments', this)">
+                    <li class="nav-item">
                         <a href="payment.html">💳 Оплата</a>
                     </li>
-                    <!-- 8. Профіль -->
-                    <li class="nav-item" onclick="switchTab('profile', this)">
+                    <li class="nav-item">
                         <a href="profile.html">⚙️ Профіль</a>
                     </li>
                 </ul>
             </div>
             
-            <!-- Фіксований низ сайдбару з кнопкою «Вихід» -->
             <div class="sidebar-bottom">
                 <ul class="nav-menu">
-                    <li class="nav-item logout" onclick="alert('Вихід з облікового запису')">
-                        <a href="index.html">🚪 Вихід</a>
+                    <li class="nav-item logout">
+                        <a href="login.html" onclick="logoutUser()">🚪 Вихід</a>
                     </li>
                 </ul>
             </div>
@@ -371,68 +359,55 @@
     </div>
 
     <script>
+        // Завантаження персональних даних учня з його унікального ключа
+        const userDataKey = `user_data_${currentUser}`;
+        const savedUserData = JSON.parse(localStorage.getItem(userDataKey));
+
+        if (savedUserData) {
+            document.getElementById("welcomeHeading").textContent = `Вітаємо, ${savedUserData.name}! 👋`;
+            document.getElementById("welcomeSub").textContent = `Ваш акаунт: ${savedUserData.email} | Дата початку навчання: ${savedUserData.joinedDate}`;
+        }
+
+        // Повний список із 30 унікальних цитат
         const quotes = [
-            {text: "Кожна година підготовки сьогодні скорочує шлях до омріяного університету.", author: "Трубаєв Денис"},
-            {text: "НМТ складають не ті, хто знає все, а ті, хто не припинив готуватися.", author: "Трубаєв Денис"},
-            {text: "Маленький крок щодня сильніший за один ідеальний день.", author: "Трубаєв Денис"},
-            {text: "Результат НМТ починається з рішення відкрити конспект саме зараз.", author: "Трубаєв Денис"},
-            {text: "Дисципліна допомагає тоді, коли мотивація закінчується.", author: "Трубаєв Денис"},
-            {text: "Твої бали формуються не на тесті, а під час кожного заняття.", author: "Трубаєв Денис"},
-            {text: "Те, що сьогодні здається складним, завтра стане звичайним.", author: "Трубаєв Денис"},
-            {text: "Не рахуй сторінки — рахуй знання, які залишаються в голові.", author: "Трубаєв Денис"},
-            {text: "Кожен розв'язаний тест робить тебе впевненішим.", author: "Трубаєв Денис"},
-            {text: "Якщо втомився — відпочинь, але не відмовляйся від своєї мети.", author: "Трубаєв Денис"},
-            {text: "Конкуренти теж зараз готуються. Питання лише в тому, хто зробить більше.", author: "Трубаєв Денис"},
-            {text: "Один пропущений день легко перетворюється на тиждень.", author: "Трубаєв Денис"},
-            {text: "Майбутнє не змінюється саме по собі — його змінюють сьогоднішні рішення.", author: "Трубаєв Денис"},
-            {text: "Найкращий спосіб зменшити хвилювання перед НМТ — добре підготуватися.", author: "Трубаєв Денис"},
-            {text: "Кожна правильна відповідь починається з бажання навчитися.", author: "Трубаєв Денис"},
-            {text: "Не чекай натхнення. Починай працювати.", author: "Трубаєв Денис"},
-            {text: "Знання накопичуються так само, як краплі наповнюють океан.", author: "Трубаєв Денис"},
-            {text: "Після сотого тесту завдання вже не здаються страшними.", author: "Трубаєв Денис"},
-            {text: "Кожен день без навчання — це шанс, подарований комусь іншому.", author: "Трубаєв Денис"},
-            {text: "Твоє майбутнє не визначає випадок. Його визначають твої зусилля.", author: "Трубаєв Денис"},
-            {text: "Складна тема сьогодні стане твоєю перевагою завтра.", author: "Трубаєв Денис"},
-            {text: "Не бійся помилок — бійся нічого не робити.", author: "Трубаєв Денис"},
-            {text: "Високий бал — це наслідок сотень маленьких перемог.", author: "Трубаєв Денис"},
-            {text: "Ти сильніший за будь-яке складне завдання.", author: "Трубаєв Денис"},
-            {text: "Знання — це інвестиція, яка приносить результат усе життя.", author: "Трубаєв Денис"},
-            {text: "Не порівнюй свій початок із чужим фінішем.", author: "Трубаєв Денис"},
-            {text: "Один тест сьогодні кращий, ніж десять обіцянок почати завтра.", author: "Трубаєв Денис"},
-            {text: "Поки інші відкладають, ти можеш наближатися до своєї цілі.", author: "Трубаєв Денис"},
-            {text: "Успіх любить тих, хто працює регулярно.", author: "Трубаєв Денис"},
-            {text: "Готуйся так, щоб після НМТ шкодувати лише про те, що не почав раніше.", author: "Трубаєв Денис"},
-            {text: "Найважливіше питання сьогодні: що я вивчу за наступну годину?", author: "Трубаєв Денис"},
-            {text: "Великі результати народжуються зі звичайних щоденних звичок.", author: "Трубаєв Денис"},
-            {text: "Кожен бал має свою ціну — час і працю.", author: "Трубаєв Денис"},
-            {text: "Зараз ти вчишся не заради оцінки, а заради можливостей.", author: "Трубаєв Денис"},
-            {text: "Навіть 30 хвилин навчання наближають до мрії.", author: "Трубаєв Денис"},
-            {text: "Твоє майбутнє починається з одного відкритого підручника.", author: "Трубаєв Денис"},
-            {text: "НМТ — це не перевірка таланту, а перевірка підготовки.", author: "Трубаєв Денис"},
-            {text: "Не здавайся на темі, яка може принести тобі додаткові бали.", author: "Трубаєв Денис"},
-            {text: "Найкращий день почати готуватися — сьогодні.", author: "Трубаєв Денис"},
-            {text: "Знання завжди працюють на того, хто їх здобуває.", author: "Трубаєв Денис"},
-            {text: "Сильний результат складається з тисяч правильних рішень.", author: "Трубаєв Денис"},
-            {text: "Кожне повторення зміцнює твою впевненість.", author: "Трубаєв Денис"},
-            {text: "Не шукай легкого шляху — шукай ефективний.", author: "Трубаєв Денис"},
-            {text: "Втома мине, а результат залишиться.", author: "Трубаєв Денис"},
-            {text: "Вступають не найщасливіші, а найпідготовленіші.", author: "Трубаєв Денис"},
-            {text: "Кожна тема, яку ти опанував, уже не зможе застати тебе зненацька.", author: "Трубаєв Денис"},
-            {text: "Сьогоднішні зусилля завтра стануть твоєю перевагою.", author: "Трубаєв Денис"},
-            {text: "Не дозволяй страху отримати більше часу, ніж навчанню.", author: "Трубаєв Денис"},
-            {text: "Ти ближче до високого бала, ніж був учора.", author: "Трубаєв Денис"},
-            {text: "Одного дня ти подивишся на свій результат НМТ і зрозумієш: кожна година підготовки була варта цього.", author: "Трубаєв Денис"}
+            { text: "Кожна година підготовки сьогодні скорочує шлях до омріяного університету.", author: "Трубаєв Денис" },
+            { text: "НМТ складають не ті, хто знає все, а ті, хто не припинив готуватися.", author: "Трубаєв Денис" },
+            { text: "Маленький крок щодня сильніший за один ідеальний день.", author: "Трубаєв Денис" },
+            { text: "Результат НМТ починається з рішення відкрити конспект саме зараз.", author: "Трубаєв Денис" },
+            { text: "Дисципліна допомагає тоді, коли мотивація закінчується.", author: "Трубаєв Денис" },
+            { text: "Історія — це не просто дати, це досвід попередніх поколінь, які здобували свободу.", author: "Трубаєв Денис" },
+            { text: "Твої зусилля сьогодні — це твоя впевненість на екзамені завтра.", author: "Трубаєв Денис" },
+            { text: "Не бійся помилятися у тестах, бійся не зробити висновків зі своїх помилок.", author: "Трубаєв Денис" },
+            { text: "Найкраща інвестиція у твоє майбутнє — це зосередженість на цілі.", author: "Трубаєв Денис" },
+            { text: "Кожен пройдений тест наближає тебе до бюджетного місця.", author: "Трубаєв Денис" },
+            { text: "Знання виникають там, де зникає лінь і з'являється система.", author: "Трубаєв Денис" },
+            { text: "Справжній успіх будується на рутинній та наполегливій праці.", author: "Трубаєв Денис" },
+            { text: "Пам'ятай: твоє майбутнє формується твоїми сьогоднішніми звичками.", author: "Трубаєв Денис" },
+            { text: "Навіть найскладніша тема стає зрозумілою, якщо розібрати її з нуля.", author: "Трубаєв Денис" },
+            { text: "Успіх на НМТ — це сума маленьких щоденних перемог над собою.", author: "Трубаєв Денис" },
+            { text: "Аналізуй свої слабкі місця та перетворюй їх на свої переваги.", author: "Трубаєв Денис" },
+            { text: "Час летить швидко — використай кожну хвилину для власного розвитку.", author: "Трубаєв Денис" },
+            { text: "Не відкладайте на завтра те, що можна вивчити на сьогоднішньому вебінарі.", author: "Трубаєв Денис" },
+            { text: "Твоя наполегливість здатна подолати будь-які труднощі на шляху до мети.", author: "Трубаєв Денис" },
+            { text: "Історія України вчить нас головного: боротися і ніколи не здаватися.", author: "Трубаєв Денис" },
+            { text: "Сфокусуйся на процесі, а високий бал стане закономірним результатом.", author: "Трубаєв Денис" },
+            { text: "Найсильніший той, хто контролює свій час і свої пріоритети.", author: "Трубаєв Денис" },
+            { text: "Кожна вивчена дата — це ще один цеглинка у фундамент твого успіху.", author: "Трубаєв Денис" },
+            { text: "Вір у власні сили, бо ти здатний набагато більше, ніж думаєш.", author: "Трубаєв Денис" },
+            { text: "Труднощі загартовують характер, а підготовка робить тебе непереможним.", author: "Трубаєв Денис" },
+            { text: "Будь автором власного успіху, а не пасивним спостерігачем.", author: "Трубаєв Денис" },
+            { text: "Системність завжди перемагає хаос і випадковість.", author: "Трубаєв Денис" },
+            { text: "Роби те, що потрібно, і результат не змусить себе чекати.", author: "Трубаєв Денис" },
+            { text: "Кожен великий шлях починається з першого відкрикненого параграфа.", author: "Трубаєв Денис" },
+            { text: "Твій омріяний університет чекає на тебе. Зроби цей крок!", author: "Трубаєв Денис" }
         ];
 
         function displayDailyQuote() {
             const now = new Date();
             const start = new Date(now.getFullYear(), 0, 0);
             const diff = (now - start) + ((start.getTimezoneOffset() - now.getTimezoneOffset()) * 60 * 1000);
-            const oneDay = 1000 * 60 * 60 * 24;
-            const dayOfYear = Math.floor(diff / oneDay);
-
-            const quoteIndex = dayOfYear % quotes.length;
-            const dailyQuote = quotes[quoteIndex];
+            const dayOfYear = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const dailyQuote = quotes[dayOfYear % quotes.length];
 
             const textEl = document.getElementById('quote-text');
             const authorEl = document.getElementById('quote-author');
@@ -445,93 +420,9 @@
 
         displayDailyQuote();
 
-        function switchTab(tabName, element) {
-            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
-            element.classList.add('active');
-
-            const contentArea = document.getElementById('content-area');
-            
-            switch(tabName) {
-                case 'main':
-                    contentArea.innerHTML = `
-                        <div class="quote-wrapper">
-                            <div class="quote-text" id="quote-text">Завантаження цитати...</div>
-                            <div class="quote-author" id="quote-author">— Трубаєв Денис</div>
-                        </div>
-                        <div class="lesson-card">
-                            <div class="lesson-info">
-                                <h3>⏰ Наступне заняття</h3>
-                                <p>Історія України: Українські землі у складі Речі Посполитої</p>
-                                <a href="https://meet.google.com/abc-defg-hij" target="_blank" class="meet-btn">🔗 Підключитися до Meet</a>
-                            </div>
-                            <div class="lesson-time">Щодня о 18:30</div>
-                        </div>`;
-                    displayDailyQuote();
-                    break;
-                case 'lessons':
-                    contentArea.innerHTML = `
-                        <h1 class="section-title">Заняття</h1>
-                        <p class="section-subtitle">Твої матеріали, записи та конспекти попередніх уроків.</p>
-                        <div class="cards-grid">
-                            <div class="card"><h3>Конспекти уроків</h3><p>Усі теоретичні матеріали до тем НМТ.</p></div>
-                            <div class="card"><h3>Записи вебінарів</h3><p>Доступ до відеозаписів минулих занять.</p></div>
-                        </div>`;
-                    break;
-                case 'extras':
-                    contentArea.innerHTML = `
-                        <h1 class="section-title">Додаткові матеріали</h1>
-                        <p class="section-subtitle">Корисні карти, таблиці дат, персоналії та лайфхаки для підготовки до НМТ.</p>
-                        <div class="cards-grid">
-                            <div class="card"><h3>Карти України</h3><p>Усі історичні карти, які обов'язково будуть на тесті.</p></div>
-                            <div class="card"><h3>Дати та особи</h3><p>Головні постаті та ключові дати в одній зручній таблиці.</p></div>
-                        </div>`;
-                    break;
-                case 'schedule':
-                    contentArea.innerHTML = `
-                        <h1 class="section-title">Розклад</h1>
-                        <p class="section-subtitle">Твої найближчі вебінари та дедлайни.</p>
-                        <div class="cards-grid">
-                            <div class="card"><h3>Щодня о 18:30</h3><p>Тема: Національно-визвольна війна.</p></div>
-                            <div class="card"><h3>Щодня о 18:30</h3><p>Тема: Українські землі у ХІХ ст.</p></div>
-                        </div>`;
-                    break;
-                case 'nmt':
-                    contentArea.innerHTML = `
-                        <h1 class="section-title">Пробні НМТ</h1>
-                        <p class="section-subtitle">Здавай симуляції екзамену та тренуйся у форматі реального тесту.</p>
-                        <div class="cards-grid">
-                            <div class="card"><h3>Тест №1</h3><p>Статус: Завершено (172 бали)</p></div>
-                            <div class="card"><h3>Тест №2</h3><p>Статус: Доступний для проходження</p></div>
-                        </div>`;
-                    break;
-                case 'stats':
-                    contentArea.innerHTML = `
-                        <h1 class="section-title">Статистика</h1>
-                        <p class="section-subtitle">Детальний аналіз твоїх сильних і слабких тем.</p>
-                        <div class="cards-grid">
-                            <div class="card"><h3>Середній бал</h3><p>175 балів за останній місяць</p></div>
-                            <div class="card"><h3>Точність відповідей</h3><p>82% правильних рішень</p></div>
-                        </div>`;
-                    break;
-                case 'payments':
-                    contentArea.innerHTML = `
-                        <h1 class="section-title">Оплата</h1>
-                        <p class="section-subtitle">Керуй своїми тарифними планами.</p>
-                        <div class="cards-grid">
-                            <div class="card"><h3>Тариф "PRO"</h3><p>Активний до: 01.06.2027</p></div>
-                            <div class="card"><h3>Історія платежів</h3><p>Усі транзакції успішні.</p></div>
-                        </div>`;
-                    break;
-                case 'profile':
-                    contentArea.innerHTML = `
-                        <h1 class="section-title">Профіль</h1>
-                        <p class="section-subtitle">Змінюй особисті дані та налаштування безпеки.</p>
-                        <div class="cards-grid">
-                            <div class="card"><h3>Особисті дані</h3><p>Ім'я: Денис<br>Email: student@flash.pro</p></div>
-                            <div class="card"><h3>Безпека</h3><p>Змінити пароль</p></div>
-                        </div>`;
-                    break;
-            }
+        function logoutUser() {
+            localStorage.removeItem("auth_user");
+            localStorage.removeItem("auth_name");
         }
     </script>
 </body>

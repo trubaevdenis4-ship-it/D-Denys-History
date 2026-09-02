@@ -167,6 +167,11 @@
             border-color: var(--accent);
         }
 
+        .form-group input:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
         .birth-date-group {
             display: grid;
             grid-template-columns: 1fr 1.5fr 1fr;
@@ -318,6 +323,14 @@
     </style>
 </head>
 <body>
+    <script>
+        // Перевірка сесії: якщо користувач не залогінився, перенаправлення на сторінку входу
+        const currentUser = localStorage.getItem("auth_user");
+        if (!currentUser) {
+            window.location.href = "login.html";
+        }
+    </script>
+
     <div class="dashboard-container">
         <main class="dashboard-content">
             <header>
@@ -339,6 +352,11 @@
                         <div class="form-group full-width">
                             <label for="fullname">Повне ПІБ (Прізвище Ім'я По батькові)</label>
                             <input type="text" id="fullname" placeholder="Наприклад, Шевченко Тарас Григорович" required oninput="enableSaveButton()">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label>Електронна пошта (логін)</label>
+                            <input type="email" id="profileEmail" disabled>
                         </div>
 
                         <div class="form-group full-width">
@@ -415,7 +433,7 @@
             <div class="sidebar-bottom">
                 <ul class="nav-menu">
                     <li class="nav-item logout">
-                        <a href="index.html" onclick="handleLogout(event)">🚪 Вихід</a>
+                        <a href="login.html" onclick="logoutUser(event)">🚪 Вихід</a>
                     </li>
                 </ul>
             </div>
@@ -423,65 +441,90 @@
     </div>
 
     <script>
+        // Унікальний ключ для поточного користувача в localStorage
+        const userDataKey = `user_data_${currentUser}`;
+        let savedUserData = JSON.parse(localStorage.getItem(userDataKey)) || {};
+
         // Завантаження даних при відкритті сторінки
         document.addEventListener('DOMContentLoaded', () => {
-            const savedData = JSON.parse(localStorage.getItem('student_profile'));
-            if (savedData) {
-                document.getElementById('fullname').value = savedData.fullname || '';
-                document.getElementById('birthDay').value = savedData.birthDay || '';
-                document.getElementById('birthMonth').value = savedData.birthMonth || '';
-                document.getElementById('birthYear').value = savedData.birthYear || '';
-                document.getElementById('telegram').value = savedData.telegram || '';
-                document.getElementById('instagram').value = savedData.instagram || '';
-                
-                if (savedData.fullname) {
-                    document.getElementById('displayTitleName').textContent = savedData.fullname;
-                    document.getElementById('avatarLetter').textContent = savedData.fullname.charAt(0).toUpperCase();
-                }
+            // Також перевіряємо старий ключ student_profile для зворотної сумісності, якщо він є
+            const legacyData = JSON.parse(localStorage.getItem('student_profile')) || {};
+            
+            const fullname = savedUserData.fullname || legacyData.fullname || '';
+            const birthDay = savedUserData.birthDay || legacyData.birthDay || '';
+            const birthMonth = savedUserData.birthMonth || legacyData.birthMonth || '';
+            const birthYear = savedUserData.birthYear || legacyData.birthYear || '';
+            const telegram = savedUserData.telegram || legacyData.telegram || '';
+            const instagram = savedUserData.instagram || legacyData.instagram || '';
+
+            document.getElementById('fullname').value = fullname;
+            document.getElementById('birthDay').value = birthDay;
+            document.getElementById('birthMonth').value = birthMonth;
+            document.getElementById('birthYear').value = birthYear;
+            document.getElementById('telegram').value = telegram;
+            document.getElementById('instagram').value = instagram;
+            document.getElementById('profileEmail').value = savedUserData.email || currentUser;
+            
+            if (fullname) {
+                document.getElementById('displayTitleName').textContent = fullname;
+                document.getElementById('avatarLetter').textContent = fullname.charAt(0).toUpperCase();
+            } else if (savedUserData.name) {
+                document.getElementById('displayTitleName').textContent = savedUserData.name;
+                document.getElementById('avatarLetter').textContent = savedUserData.name.charAt(0).toUpperCase();
             }
             
             const btn = document.getElementById('saveBtn');
-            if (savedData && savedData.fullname) {
+            if (fullname) {
                 btn.disabled = true;
                 btn.textContent = 'Збережено ✅';
             }
         });
 
-        // Активує кнопку назад, коли учень вносить правки
+        // Активує кнопку, коли учень вносить правки
         function enableSaveButton() {
             const btn = document.getElementById('saveBtn');
             btn.disabled = false;
             btn.textContent = 'Зберегти зміни';
         }
 
-        // Збереження даних у localStorage та блокування кнопки
+        // Збереження даних у персональний localStorage ключ учня та глобальний профіль
         function saveProfile(event) {
             event.preventDefault();
             
-            const profileData = {
-                fullname: document.getElementById('fullname').value,
-                birthDay: document.getElementById('birthDay').value,
-                birthMonth: document.getElementById('birthMonth').value,
-                birthYear: document.getElementById('birthYear').value,
-                telegram: document.getElementById('telegram').value,
-                instagram: document.getElementById('instagram').value
-            };
+            const fullname = document.getElementById('fullname').value;
+            const newPassword = document.getElementById('profilePassword').value;
 
-            localStorage.setItem('student_profile', JSON.stringify(profileData));
+            savedUserData.fullname = fullname;
+            savedUserData.name = fullname; // для синхронізації з привітанням на головній
+            savedUserData.birthDay = document.getElementById('birthDay').value;
+            savedUserData.birthMonth = document.getElementById('birthMonth').value;
+            savedUserData.birthYear = document.getElementById('birthYear').value;
+            savedUserData.telegram = document.getElementById('telegram').value;
+            savedUserData.instagram = document.getElementById('instagram').value;
             
-            document.getElementById('displayTitleName').textContent = profileData.fullname;
-            document.getElementById('avatarLetter').textContent = profileData.fullname.charAt(0).toUpperCase();
+            if (newPassword.trim() !== "") {
+                savedUserData.password = newPassword;
+            }
+
+            localStorage.setItem(userDataKey, JSON.stringify(savedUserData));
+            localStorage.setItem('student_profile', JSON.stringify(savedUserData));
+            localStorage.setItem("auth_name", fullname);
+
+            document.getElementById('displayTitleName').textContent = fullname;
+            document.getElementById('avatarLetter').textContent = fullname.charAt(0).toUpperCase();
 
             const btn = document.getElementById('saveBtn');
             btn.disabled = true;
             btn.textContent = 'Збережено ✅';
         }
 
-        // Функція виходу (повернення на головну)
-        function handleLogout(event) {
+        // Функція виходу з акаунта
+        function logoutUser(event) {
             event.preventDefault();
             if (confirm('Ви дійсно хочете вийти?')) {
-                window.location.href = 'dashboard.html';
+                localStorage.removeItem("auth_user");
+                localStorage.removeItem("auth_name");
+                window.location.href = "login.html";
             }
         }
     </script>

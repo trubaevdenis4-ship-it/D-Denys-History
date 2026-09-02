@@ -338,6 +338,13 @@
     </style>
 </head>
 <body>
+    <script>
+        const currentUser = localStorage.getItem("auth_user");
+        if (!currentUser) {
+            window.location.href = "login.html";
+        }
+    </script>
+
     <div class="dashboard-container">
         <!-- Основний контент сторінки -->
         <main class="dashboard-content">
@@ -363,7 +370,7 @@
             <!-- Список варіантів тестів -->
             <div class="tests-section-title">🎯 Доступні варіанти НМТ</div>
             <div class="tests-grid">
-                <!-- Тест 1 -->
+                <!-- Тест 1 (веде на тест 01) -->
                 <div class="test-card">
                     <div>
                         <div class="test-header">
@@ -375,8 +382,7 @@
                             <span class="test-tag">📝 30 завдань</span>
                         </div>
                     </div>
-                    <!-- Кнопка-демонстрація імітації завершення тесту з випадковим або фіксованим балом -->
-                    <button class="test-btn" onclick="simulateTestCompletion(175, 'student@example.com')">Пройти тест №1</button>
+                    <a href="#" class="test-btn disabled">Недоступно</a>
                 </div>
 
                 <!-- Тест 2 -->
@@ -480,7 +486,7 @@
                         <a href="tests.html">✍️ Пробні НМТ</a>
                     </li>
                     <li class="nav-item">
-                        <a href="dashboard.html">📊 Статистика</a>
+                        <a href="statistics.html">📊 Статистика</a>
                     </li>
                     <li class="nav-item">
                         <a href="payment.html">💳 Оплата</a>
@@ -494,37 +500,34 @@
             <div class="sidebar-bottom">
                 <ul class="nav-menu">
                     <li class="nav-item logout">
-                        <a href="index.html">🚪 Вихід</a>
+                        <a href="login.html" onclick="handleLogout(event)">🚪 Вихід</a>
                     </li>
                 </ul>
             </div>
         </aside>
     </div>
 
-    <!-- Скрипт розрахунку та надсилання сповіщень -->
     <script>
-        let completedTests = [];
-
-        function calculateStats(newScore = null) {
-            if (newScore !== null) {
-                completedTests.push({ score: newScore });
-                localStorage.setItem('nmt_completed_tests', JSON.stringify(completedTests));
-            } else {
-                const saved = localStorage.getItem('nmt_completed_tests');
-                if (saved) {
-                    completedTests = JSON.parse(saved);
+        async function loadStatsFromBackend() {
+            try {
+                const response = await fetch('http://127.0.0.1:5000/api/get-statistics', {
+                    method: 'GET',
+                    credentials: 'include'
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    updateStatsUI(data.passed_count, data.avg_score, data.total_tests || 6);
+                } else {
+                    fallbackToLocalStorage();
                 }
+            } catch (error) {
+                console.warn('Не вдалося завантажити статистику з сервера, використовуємо локальні дані:', error);
+                fallbackToLocalStorage();
             }
+        }
 
-            const totalTests = 6;
-            const passedCount = completedTests.length;
-            
-            let avgScore = 0;
-            if (passedCount > 0) {
-                const sum = completedTests.reduce((acc, curr) => acc + curr.score, 0);
-                avgScore = Math.round(sum / passedCount);
-            }
-
+        function updateStatsUI(passedCount, avgScore, totalTests) {
             let levelText = "Початковий";
             let levelColor = "var(--warning)";
             
@@ -551,27 +554,30 @@
             }
         }
 
-        // Завантажуємо збережену статистику при відкритті сторінки
-        calculateStats();
+        function fallbackToLocalStorage() {
+            const saved = localStorage.getItem('nmt_completed_tests');
+            let completedTests = saved ? JSON.parse(saved) : [];
+            const totalTests = 6;
+            const passedCount = completedTests.length;
+            
+            let avgScore = 0;
+            if (passedCount > 0) {
+                const sum = completedTests.reduce((acc, curr) => acc + curr.score, 0);
+                avgScore = Math.round(sum / passedCount);
+            }
+            updateStatsUI(passedCount, avgScore, totalTests);
+        }
 
-        // Функція імітації завершення тесту та відправки на ваш бекенд
-        function simulateTestCompletion(score, userEmail) {
-            calculateStats(score);
-            alert(`Тест успішно завершено! Ваш бал: ${score}. Дані надіслано в Telegram.`);
+        // Автоматично завантажуємо статистику з бекенду при відкритті сторінки
+        loadStatsFromBackend();
 
-            // Відправка даних на ваш Python сервер
-            fetch('http://127.0.0.1:5000/api/send-telegram', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    email: userEmail,
-                    score: score,
-                    average: document.querySelectorAll('.stat-value')[1].innerText,
-                    level: document.querySelectorAll('.stat-value')[2].innerText
-                })
-            }).catch(err => console.log('Помилка надсилання на бекенд:', err));
+        function handleLogout(event) {
+            event.preventDefault();
+            if (confirm('Ви дійсно хочете вийти з особистого кабінету?')) {
+                localStorage.removeItem("auth_user");
+                localStorage.removeItem("auth_name");
+                window.location.href = "login.html";
+            }
         }
     </script>
 </body>
